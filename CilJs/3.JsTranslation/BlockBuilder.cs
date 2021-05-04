@@ -10,32 +10,27 @@ namespace CilJs.JsTranslation
     {
         public List<JSStatement> Statements = new List<JSStatement>();
 
-        private int depth;
-        public int Depth
-        {
-            get
-            {
-                return depth;
-            }
-        }
+        public readonly int Depth;
 
-        private bool hasBranching; // mutable, refactor?
+        private bool hasBranching; 
 
         private readonly int startPosition;
         private readonly int endPosition;
         private readonly bool hasFinally;
         private readonly bool isSubBlock;
         private readonly bool isFinally;
+        private readonly bool isLoop;
 
-        public BlockBuilder(int depth, int startPosition, int endPosition, bool hasFinally, bool hasBranching, bool isSubBlock, bool isFinally)
+        public BlockBuilder(int depth, int startPosition, int endPosition, bool hasFinally, bool hasBranching, bool isLoop, bool isSubBlock, bool isFinally)
         {
-            this.depth = depth;
+            this.Depth = depth;
             this.startPosition = startPosition;
             this.endPosition = endPosition;
             this.hasFinally = hasFinally;
             this.hasBranching = hasBranching;
             this.isSubBlock = isSubBlock;
             this.isFinally = isFinally;
+            this.isLoop = isLoop;
         }
 
         public IEnumerable<JSStatement> Build()
@@ -44,6 +39,8 @@ namespace CilJs.JsTranslation
 
             if (hasBranching)
             {
+                // yield return JSFactory.Comment(" IsLoop: " + isLoop).ToStatement();
+
                 yield return JSFactory.Statement(
                     new JSVariableDelcaration
                     {
@@ -61,7 +58,7 @@ namespace CilJs.JsTranslation
                         });
                 }
 
-                if (depth == 0)
+                if (Depth == 0)
                 {
                     yield return JSFactory.Statement(
                         new JSVariableDelcaration
@@ -76,6 +73,7 @@ namespace CilJs.JsTranslation
                     // We cannot do this unconditionally, however, b/c a jump could have occurred 
                     // that transferred control into the loop, not at the start position
 
+                    // aaactually, this does not seem to be needed. 
 
                     // if (isSubBlock)
                     // {
@@ -161,12 +159,10 @@ namespace CilJs.JsTranslation
             else
             {
                 foreach (var stmnt in Statements
-                    .Where(s => !(s is JSSwitchCase) && !((s is JSExpressionStatement) && (
-                        ((JSExpressionStatement)s).Expression is JSBreakExpression))))
+                    .Where(s => !(s is JSSwitchCase) && !((s is JSExpressionStatement se) && (se.Expression is JSBreakExpression))))
                 {
                     yield return stmnt;
                 }
-
             }
         }
 

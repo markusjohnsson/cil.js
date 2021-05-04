@@ -40,7 +40,7 @@ namespace CilJs.JsTranslation
             var hasBranching = block.GetAllLabels().Any(l => l.Position != 0);
 
             var builder = new BlockBuilder(
-                depth, GetStartPosition(block), GetEndPosition(block), hasFinally, hasBranching, isSubBlock, isFinally);
+                depth, GetStartPosition(block), GetEndPosition(block), hasFinally, hasBranching, block.IsLoop == true, isSubBlock, isFinally);
 
             foreach (var nodes in block.Ast.Zip(block.Ast.Skip(1).EndWith(null), (current, next) => new { current, next }))
             {

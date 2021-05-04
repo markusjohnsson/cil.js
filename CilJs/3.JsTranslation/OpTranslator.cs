@@ -142,24 +142,18 @@ namespace CilJs.JsTranslation
 
                 case "brtrue":
                 case "brtrue.s":
-                    yield return new JSIfStatement
-                    {
-                        Condition = ProcessInternal(node.Arguments.Single()),
-                        Statements = CreateJumpTo(GetTargetPosition(node.Instruction))
-                    };
+                    yield return CreateConditionalJump(ProcessInternal(node.Arguments.Single()), GetTargetPosition(node.Instruction));
                     break;
 
                 case "brfalse":
                 case "brfalse.s":
-                    yield return new JSIfStatement
-                    {
-                        Condition = new JSUnaryExpression
+                    yield return CreateConditionalJump(
+                        new JSUnaryExpression
                         {
                             Operator = "!",
                             Operand = ProcessInternal(node.Arguments.Single())
                         },
-                        Statements = CreateJumpTo(GetTargetPosition(node.Instruction))
-                    };
+                        GetTargetPosition(node.Instruction));
                     break;
 
                 case "bne":
@@ -210,16 +204,14 @@ namespace CilJs.JsTranslation
                         }
                     };
 
-                    yield return new JSIfStatement
-                    {
-                        Condition = new JSBinaryExpression
+                    yield return CreateConditionalJump(
+                        new JSBinaryExpression
                         {
                             Left = new JSIdentifier { Name = "__switch_value__" },
                             Operator = ">=",
                             Right = new JSNumberLiteral { Value = ((int[])node.Instruction.Data).Length, IsHex = true }
                         },
-                        Statements = CreateJumpTo(GetTargetPosition(node.Instruction))
-                    };
+                        GetTargetPosition(node.Instruction));
 
                     yield return new JSExpressionStatement
                     {
@@ -351,7 +343,7 @@ namespace CilJs.JsTranslation
             return expression;
         }
 
-        private JSIfStatement CreateComparisonBranch(OpExpression node, string op)
+        private JSStatement CreateComparisonBranch(OpExpression node, string op)
         {
             JSExpression condition;
             var isUnsigned = node.Instruction.OpCode.Name.Contains(".un") &&
@@ -385,10 +377,15 @@ namespace CilJs.JsTranslation
                 };
             }
 
+            return CreateConditionalJump(condition, GetTargetPosition(node.Instruction));
+        }
+
+        private JSStatement CreateConditionalJump(JSExpression condition, int target)
+        {
             return new JSIfStatement
             {
                 Condition = condition,
-                Statements = CreateJumpTo(GetTargetPosition(node.Instruction))
+                Statements = CreateJumpTo(target)
             };
         }
 

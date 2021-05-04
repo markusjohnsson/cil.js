@@ -70,7 +70,7 @@ namespace CilJs.Analysis.Passes
             if (regionQueue.Any())
                 nextRegion = regionQueue.Dequeue();
 
-            var block = new Block(BlockKind.Normal, 0, 0);
+            var block = new Block(BlockKind.Normal, null, 0, 0);
             block.Ast.Add(new JumpLabel(0, false));
 
             var rootBlock = block;
@@ -141,7 +141,7 @@ namespace CilJs.Analysis.Passes
                 case RegionKind.Fault:
                     return new FaultBlock(regionSpan.From, regionSpan.To);
                 default:
-                    return new Block(BlockKind.Normal, regionSpan.From, regionSpan.To);
+                    return new Block(BlockKind.Normal, null, regionSpan.From, regionSpan.To);
             }
         }
 

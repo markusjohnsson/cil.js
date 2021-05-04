@@ -17,10 +17,11 @@ namespace CilJs.Analysis.Passes
             //public Entry Next { get; internal set; }
         }
 
-        class Base : Node { public Base Next; }
+        abstract class Base : Node { public Base Next; }
         class Simple : Base { public Entry Internal; }
         class Loop : Base { public Base Body; }
-        class Multiple : Base { public List<Node> Handled = new List<Node>(); }
+        
+
 
         public void Run(CilMethod method)
         {
@@ -50,12 +51,13 @@ namespace CilJs.Analysis.Passes
             // Step 3: Create blocks
             var rootNode = RecreateLoops(entries, new HashSet<Entry>());
 
-            return CreateBlock(block.Kind, rootNode);
+            return CreateBlocks(block.Kind, false, rootNode);
         }
 
-        private Block CreateBlock(BlockKind kind, Base rootNode)
+        private Block CreateBlocks(BlockKind kind, bool isLoop, Base rootNode)
         {
-            var newBlock = new Block(kind, 0, 0);
+            var newBlock = new Block(kind, isLoop, 0, 0);
+
             foreach (var node in Enumerate(rootNode))
             {
                 var simple = node as Simple;
@@ -68,7 +70,7 @@ namespace CilJs.Analysis.Passes
 
                 if (loop != null)
                 {
-                    newBlock.Ast.Add(CreateBlock(BlockKind.Normal, loop.Body));
+                    newBlock.Ast.Add(CreateBlocks(BlockKind.Normal, true, loop.Body));
                 }
             }
             newBlock.From = newBlock.Ast.OfType<OpExpression>().Min(op => op.PrefixTraversal().Min(o => o.Position));

@@ -21,11 +21,14 @@ namespace CilJs.Ast
         public int From;
         public int To;
 
-        public Block(BlockKind blockType, int from, int to)
+        public bool? IsLoop;
+
+        public Block(BlockKind blockType, bool? isLoop, int from, int to)
         {
             Kind = blockType;
             From = from;
             To = to;
+            IsLoop = isLoop;
         }
 
         /// <summary>
@@ -69,7 +72,7 @@ namespace CilJs.Ast
     class CatchBlock : Block
     {
         public CatchBlock(Type type, int from, int to)
-            : base(BlockKind.Catch, from, to)
+            : base(BlockKind.Catch, null, from, to)
         {
             this.CatchType = type;
         }
@@ -80,7 +83,7 @@ namespace CilJs.Ast
     class TryBlock : Block
     {
         public TryBlock(int from, int to)
-            : base(BlockKind.Try, from, to)
+            : base(BlockKind.Try, null, from, to)
         {
         }
     }
@@ -88,7 +91,7 @@ namespace CilJs.Ast
     class FinallyBlock : Block
     {
         public FinallyBlock(int from, int to)
-            : base(BlockKind.Finally, from, to)
+            : base(BlockKind.Finally, null, from, to)
         {
         }
     }
@@ -96,7 +99,7 @@ namespace CilJs.Ast
     class FaultBlock : Block
     {
         public FaultBlock(int from, int to)
-            : base(BlockKind.Fault, from, to)
+            : base(BlockKind.Fault, null, from, to)
         {
         }
     }

@@ -16,4 +16,15 @@ class Program
             System.Console.WriteLine("big");
         }
     }
+    public static void Y(int n)
+    {
+        if (n > 100)
+        {
+            System.Console.WriteLine("big");
+        }
+        else
+        {
+            System.Console.WriteLine("small");
+        }
+    }
 }
