@@ -12,7 +12,7 @@ namespace CilJs.JsTranslation
 
         public readonly int Depth;
 
-        private bool hasBranching; 
+        private bool hasBranching;
 
         private readonly int startPosition;
         private readonly int endPosition;
@@ -37,7 +37,7 @@ namespace CilJs.JsTranslation
         {
             UpdatePositions();
 
-            if (hasBranching)
+            if (isLoop || hasBranching)
             {
                 // yield return JSFactory.Comment(" IsLoop: " + isLoop).ToStatement();
 
@@ -136,7 +136,7 @@ namespace CilJs.JsTranslation
                         //     });
                     }
                 }
-                
+
                 var body = new List<JSStatement>
                 {
                     new JSSwitchStatement
@@ -148,13 +148,13 @@ namespace CilJs.JsTranslation
 
                 if (isFinally || isSubBlock)
                     body.Add(new JSBreakExpression().ToStatement());
-                
+
                 yield return new JSWhileLoopStatement
                 {
                     Condition = new JSIdentifier { Name = "in_block_" + Depth },
                     Statements = body
                 };
-                
+
             }
             else
             {

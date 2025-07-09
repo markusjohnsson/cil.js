@@ -496,7 +496,6 @@ asm.x600000b_ = function Main()
     var t0;
     var t1;
     var t2;
-    var t3;
     var loc0;
     var loc1;
     var loc2;
@@ -508,8 +507,6 @@ asm.x600000b_ = function Main()
     t1 = asm0["System.Reflection.CustomAttributeData"]();
     
     t2 = asm0["System.Int32"]();
-    
-    t3 = asm0["System.Object"]();
     /* IL_00: nop  */
     /* IL_01: ldtoken C */
     /* IL_06: call Type GetTypeFromHandle(System.RuntimeTypeHandle) */
@@ -539,24 +536,14 @@ asm.x600000b_ = function Main()
     
     asm0.x6000072(CILJS.makeBox((asm1.x600000a(asm0["System.Reflection.CustomAttributeData"]()))(loc1),t2));
     /* IL_38: nop  */
-    /* IL_39: ldloc.1  */
-    /* IL_3A: call CustomAttributeData First[System.Reflection.CustomAttributeData](System.Collections.Generic.IEnumerable`1[System.Reflection.CustomAttributeData]) */
-    /* IL_3F: callvirt Type GetType() */
-    /* IL_44: callvirt String get_Name() */
-    /* IL_49: ldc.i4.0  */
-    /* IL_4A: newarr System.Object */
-    /* IL_4F: call Void WriteLine(System.String, System.Object[]) */
-    
-    asm0.x6000073(((asm0.x60000a0((asm1.x6000009(asm0["System.Reflection.CustomAttributeData"]()))(loc1)).vtable)["asm0.x60001ca"])(asm0.x60000a0((asm1.x6000009(asm0["System.Reflection.CustomAttributeData"]()))(loc1))),CILJS.newArray(t3,0));
-    /* IL_54: nop  */
-    /* IL_55: ldloc.2  */
-    /* IL_56: call Int32 Count[System.Reflection.CustomAttributeData](System.Collections.Generic.IEnumerable`1[System.Reflection.CustomAttributeData]) */
-    /* IL_5B: box System.Int32 */
-    /* IL_60: call Void WriteLine(System.Object) */
+    /* IL_39: ldloc.2  */
+    /* IL_3A: call Int32 Count[System.Reflection.CustomAttributeData](System.Collections.Generic.IEnumerable`1[System.Reflection.CustomAttributeData]) */
+    /* IL_3F: box System.Int32 */
+    /* IL_44: call Void WriteLine(System.Object) */
     
     asm0.x6000072(CILJS.makeBox((asm1.x600000a(asm0["System.Reflection.CustomAttributeData"]()))(loc2),t2));
-    /* IL_65: nop  */
-    /* IL_66: ret  */
+    /* IL_49: nop  */
+    /* IL_4A: ret  */
     
     return ;
 };/*  Program..ctor()*/

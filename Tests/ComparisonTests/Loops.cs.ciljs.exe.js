@@ -61,23 +61,23 @@ asm.x6000001 = function Main()
     /* IL_06: nop  */
     /* IL_07: call Void Continue() */
     
-    asm1.x6000003();
+    asm1.x6000004();
     /* IL_0C: nop  */
     /* IL_0D: call Void Nested() */
     
-    asm1.x6000004();
+    asm1.x6000005();
     /* IL_12: nop  */
     /* IL_13: call Void Gotos() */
     
-    asm1.x6000005();
+    asm1.x6000006();
     /* IL_18: nop  */
     /* IL_19: call Void For() */
     
-    asm1.x6000006();
+    asm1.x6000007();
     /* IL_1E: nop  */
     /* IL_1F: call Void Foreach() */
     
-    asm1.x6000007();
+    asm1.x6000008();
     /* IL_24: nop  */
     /* IL_25: ldstr {0}: {1} */
     
@@ -114,7 +114,7 @@ asm.x6000001 = function Main()
     CILJS.stelemRef(st_06,st_07,st_08);
     /* IL_40: call String Format(System.String, System.Object[]) */
     
-    st_0C = asm1.x6000008(st_09,st_0A);
+    st_0C = asm1.x6000009(st_09,st_0A);
     /* IL_45: ldc.i4.0  */
     
     st_0B = 0;
@@ -253,9 +253,227 @@ asm.x6000002 = function Break()
             return ;
         }
     }
+};;/* static System.Void Program.Multiple()*/
+
+asm.x6000003 = function Multiple()
+{
+    var t0;
+    var in_block_0;
+    var __pos__;
+    var loc0;
+    var in_block_1;
+    var loc1;
+    var loc2;
+    var loc3;
+    var loc4;
+    var loc5;
+    var loc6;
+    
+    t0 = asm0["System.Int32"]();
+    
+    in_block_0 = true;
+    
+    __pos__ = 0x0;
+    
+    while (in_block_0){
+        
+        switch (__pos__){
+            case 0x0:
+            /* IL_00: nop  */
+            /* IL_01: ldc.i4.1  */
+            /* IL_02: stloc.0  */
+            
+            loc0 = 1;
+            /* IL_03: br.s IL_1F */
+            
+            __pos__ = 0x1F;
+            
+            continue;
+            case 0x5:
+            case 0x10:
+            case 0x1A:
+            case 0x1F:
+            
+            in_block_1 = true;
+            
+            if (__pos__ < 0x5){
+                
+                __pos__ = 0x5;
+            }
+            
+            while (in_block_1){
+                
+                switch (__pos__){
+                    case 0x5:
+                    /* IL_05: nop  */
+                    /* IL_06: ldloc.0  */
+                    /* IL_07: ldc.i4.2  */
+                    /* IL_09: cgt  */
+                    /* IL_0A: stloc.1  */
+                    
+                    loc1 = ((loc0 > 2) ? 1 : 0);
+                    /* IL_0B: ldloc.1  */
+                    /* IL_0C: brfalse.s IL_10 */
+                    
+                    if ((!(loc1))){
+                        
+                        __pos__ = 0x10;
+                        
+                        continue;
+                    }
+                    /* IL_0E: br.s IL_23 */
+                    
+                    __pos__ = 0x23;
+                    
+                    continue;
+                    case 0x10:
+                    /* IL_10: ldloc.0  */
+                    /* IL_11: ldc.i4.3  */
+                    /* IL_13: cgt  */
+                    /* IL_14: stloc.2  */
+                    
+                    loc2 = ((loc0 > 3) ? 1 : 0);
+                    /* IL_15: ldloc.2  */
+                    /* IL_16: brfalse.s IL_1A */
+                    
+                    if ((!(loc2))){
+                        
+                        __pos__ = 0x1A;
+                        
+                        continue;
+                    }
+                    /* IL_18: br.s IL_23 */
+                    
+                    __pos__ = 0x23;
+                    
+                    continue;
+                    case 0x1A:
+                    /* IL_1A: ldloc.0  */
+                    /* IL_1B: ldc.i4.1  */
+                    /* IL_1C: add  */
+                    /* IL_1D: stloc.0  */
+                    
+                    loc0 = (loc0 + 1) | 0;
+                    /* IL_1E: nop  */
+                    case 0x1F:
+                    /* IL_1F: ldc.i4.1  */
+                    /* IL_20: stloc.3  */
+                    
+                    loc3 = 1;
+                    /* IL_21: br.s IL_05 */
+                    
+                    __pos__ = 0x5;
+                    
+                    continue;
+                }
+                
+                break;
+            }
+            case 0x23:
+            /* IL_23: ldc.i4.1  */
+            /* IL_24: stloc.0  */
+            
+            loc0 = 1;
+            /* IL_25: br.s IL_45 */
+            
+            __pos__ = 0x45;
+            
+            continue;
+            case 0x27:
+            case 0x34:
+            case 0x40:
+            case 0x45:
+            
+            in_block_1 = true;
+            
+            if (__pos__ < 0x27){
+                
+                __pos__ = 0x27;
+            }
+            
+            while (in_block_1){
+                
+                switch (__pos__){
+                    case 0x27:
+                    /* IL_27: nop  */
+                    /* IL_28: ldloc.0  */
+                    /* IL_29: ldc.i4.2  */
+                    /* IL_2B: cgt  */
+                    /* IL_2C: stloc.s 4 */
+                    
+                    loc4 = ((loc0 > 2) ? 1 : 0);
+                    /* IL_2E: ldloc.s 4 */
+                    /* IL_30: brfalse.s IL_34 */
+                    
+                    if ((!(loc4))){
+                        
+                        __pos__ = 0x34;
+                        
+                        continue;
+                    }
+                    /* IL_32: br.s IL_4A */
+                    
+                    __pos__ = 0x4A;
+                    
+                    continue;
+                    case 0x34:
+                    /* IL_34: ldloc.0  */
+                    /* IL_35: ldc.i4.3  */
+                    /* IL_37: cgt  */
+                    /* IL_38: stloc.s 5 */
+                    
+                    loc5 = ((loc0 > 3) ? 1 : 0);
+                    /* IL_3A: ldloc.s 5 */
+                    /* IL_3C: brfalse.s IL_40 */
+                    
+                    if ((!(loc5))){
+                        
+                        __pos__ = 0x40;
+                        
+                        continue;
+                    }
+                    /* IL_3E: br.s IL_4A */
+                    
+                    __pos__ = 0x4A;
+                    
+                    continue;
+                    case 0x40:
+                    /* IL_40: ldloc.0  */
+                    /* IL_41: ldc.i4.1  */
+                    /* IL_42: add  */
+                    /* IL_43: stloc.0  */
+                    
+                    loc0 = (loc0 + 1) | 0;
+                    /* IL_44: nop  */
+                    case 0x45:
+                    /* IL_45: ldc.i4.1  */
+                    /* IL_46: stloc.s 6 */
+                    
+                    loc6 = 1;
+                    /* IL_48: br.s IL_27 */
+                    
+                    __pos__ = 0x27;
+                    
+                    continue;
+                }
+                
+                break;
+            }
+            case 0x4A:
+            /* IL_4A: ldloc.0  */
+            /* IL_4B: box System.Int32 */
+            /* IL_50: call Void WriteLine(System.Object) */
+            
+            asm0.x6000072(CILJS.makeBox(loc0,t0));
+            /* IL_55: nop  */
+            /* IL_56: ret  */
+            
+            return ;
+        }
+    }
 };;/* static System.Void Program.Continue()*/
 
-asm.x6000003 = function Continue()
+asm.x6000004 = function Continue()
 {
     var in_block_0;
     var __pos__;
@@ -394,7 +612,7 @@ asm.x6000003 = function Continue()
     }
 };;/* static System.Void Program.Nested()*/
 
-asm.x6000004 = function Nested()
+asm.x6000005 = function Nested()
 {
     var t0;
     var in_block_0;
@@ -625,7 +843,7 @@ asm.x6000004 = function Nested()
     }
 };;/* static System.Void Program.Gotos()*/
 
-asm.x6000005 = function Gotos()
+asm.x6000006 = function Gotos()
 {
     var t0;
     var in_block_0;
@@ -713,7 +931,7 @@ asm.x6000005 = function Gotos()
     }
 };;/* static System.Void Program.For()*/
 
-asm.x6000006 = function For()
+asm.x6000007 = function For()
 {
     var t0;
     var in_block_0;
@@ -802,7 +1020,7 @@ asm.x6000006 = function For()
     }
 };;/* static System.Void Program.Foreach()*/
 
-asm.x6000007 = function Foreach()
+asm.x6000008 = function Foreach()
 {
     var t0;
     var st_00;
@@ -932,7 +1150,7 @@ asm.x6000007 = function Foreach()
     }
 };;/* static System.String Program.Format(String,Object[])*/
 
-asm.x6000008 = function Format(arg0, arg1)
+asm.x6000009 = function Format(arg0, arg1)
 {
     var t0;
     var t1;
@@ -1069,7 +1287,7 @@ asm.x6000008 = function Format(arg0, arg1)
     }
 };;/*  Program..ctor()*/
 
-asm.x6000009 = function _ctor(arg0)
+asm.x600000a = function _ctor(arg0)
 {
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */

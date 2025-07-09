@@ -61,7 +61,7 @@ class Program
         var n = bms[1].CustomAttributes;
 
         System.Console.WriteLine(m.Count());
-        System.Console.WriteLine(m.First().GetType().Name);
+        // System.Console.WriteLine(m.First().GetType().Name);
 
         System.Console.WriteLine(n.Count());
         // System.Console.WriteLine(((B)n.First()).T.Name);

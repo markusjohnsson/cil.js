@@ -31,6 +31,34 @@ class Program
         Console.WriteLine(a);
     }
 
+    public static void Multiple()
+    {
+        var a = 1;
+
+        while (true)
+        {
+            if (a > 2)
+                break;
+
+            if (a > 3)
+                break;
+
+            a++;
+        }
+        a = 1;
+        while (true)
+        {
+            if (a > 2)
+                break;
+
+            if (a > 3)
+                break;
+
+            a++;
+        }
+        Console.WriteLine(a);
+    }
+
     public static void Continue()
     {
         var a = 1;
@@ -86,7 +114,7 @@ class Program
     {
         var i = 0;
 
-start:
+    start:
 
         i++;
 
@@ -108,13 +136,13 @@ start:
 
     public static void Foreach()
     {
-        foreach (var item in new []{ 6, 5, 4, 3 })
+        foreach (var item in new[] { 6, 5, 4, 3 })
         {
             Console.WriteLine(item);
         }
     }
 
-    public static string Format(string formatString, params object []values)
+    public static string Format(string formatString, params object[] values)
     {
         // poor man's implementation. 
 

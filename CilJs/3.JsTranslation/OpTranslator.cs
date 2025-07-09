@@ -451,51 +451,8 @@ namespace CilJs.JsTranslation
                     return new ArithmeticTranslator(context, assembly, type, method, block, sourceMapBuilder).Translate(node, inlineArgs);
 
                 case "box":
-                    {
-                        var d = (Type)node.Instruction.Data;
-                        var value = ProcessInternal(node.Arguments.Single(), inlineArgs);
-                        var originalValue = value;
+                    return CreateBox(inlineArgs, node, thisScope);
 
-                        if (d.IsGenericParameter)
-                        {
-                            return new JSCallExpression
-                            {
-                                Function = JSFactory.Identifier("CILJS", "box"),
-                                Arguments = { value, GetTypeAccessor(d, thisScope) }
-                            };
-                        }
-
-                        var isNullable = d.IsGenericType && d.GetGenericTypeDefinition().FullName.StartsWith("System.Nullable`1");
-
-                        if (isNullable)
-                        {
-                            d = d.GetGenericArguments()[0];
-                            value = JSFactory.Identifier(value, "value");
-                        }
-
-                        var boxed = JSFactory.Call(
-                            JSFactory.Identifier("CILJS", "makeBox"),
-                            CloneValueTypeIfNeeded(value, d),
-                            GetTypeAccessor(d, thisScope));
-
-                        if (isNullable)
-                        {
-                            return new JSConditionalExpression
-                            {
-                                Condition = JSFactory.Identifier(originalValue, "hasValue"),
-                                TrueValue = boxed,
-                                FalseValue = new JSNullLiteral()
-                            };
-                        }
-                        else if (d.IsValueType)
-                        {
-                            return boxed;
-                        }
-                        else
-                        {
-                            return value;
-                        }
-                    }
                 case "call":
                     {
                         var mi = ((MethodBase)node.Instruction.Data);
@@ -1216,6 +1173,53 @@ namespace CilJs.JsTranslation
                     {
                         Text = opc + ": opcode not implmented"
                     };
+            }
+        }
+
+        private JSExpression CreateBox(List<JSExpression> inlineArgs, OpExpression node, JSExpression thisScope)
+        {
+            var d = (Type)node.Instruction.Data;
+            var value = ProcessInternal(node.Arguments.Single(), inlineArgs);
+            var originalValue = value;
+
+            if (d.IsGenericParameter)
+            {
+                return new JSCallExpression
+                {
+                    Function = JSFactory.Identifier("CILJS", "box"),
+                    Arguments = { value, GetTypeAccessor(d, thisScope) }
+                };
+            }
+
+            var isNullable = d.IsGenericType && d.GetGenericTypeDefinition().FullName.StartsWith("System.Nullable`1");
+
+            if (isNullable)
+            {
+                d = d.GetGenericArguments()[0];
+                value = JSFactory.Identifier(value, "value");
+            }
+
+            var boxed = JSFactory.Call(
+                JSFactory.Identifier("CILJS", "makeBox"),
+                CloneValueTypeIfNeeded(value, d),
+                GetTypeAccessor(d, thisScope));
+
+            if (isNullable)
+            {
+                return new JSConditionalExpression
+                {
+                    Condition = JSFactory.Identifier(originalValue, "hasValue"),
+                    TrueValue = boxed,
+                    FalseValue = new JSNullLiteral()
+                };
+            }
+            else if (d.IsValueType)
+            {
+                return boxed;
+            }
+            else
+            {
+                return value;
             }
         }
 
