@@ -1,0 +1,6 @@
+@CilJs.Interactive_HostAddress = http://localhost:5185
+
+GET {{CilJs.Interactive_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
