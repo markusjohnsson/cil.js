@@ -1,15 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import Editor from '@monaco-editor/react';
+import * as CILJS from '../../CilJs.Runtime/Runtime';
 
-const initialCode = `using System;
+(window as any).CILJS = CILJS; 
+let corlibLoaded = false;
+let corlibname = './public/corlib.js';
+
+const initialCode = `
+using System;
 public class Program
 {
     public static void Main()
     {
         Console.WriteLine("Hello World");
     }
-}`;
+}
+`;
 
 export function TranspileView() {
 
@@ -32,6 +39,22 @@ export function TranspileView() {
 
         const data = await response.json();
         setProgramOutput(data.result || data.errors.join('\n'));
+    }
+
+    async function runOutput() {
+        if (!corlibLoaded) {
+            corlibLoaded = true;
+            // Load the corlib.js module dynamically
+            // This is necessary to ensure that the CILJS runtime is available
+            // when we run the transpiled JavaScript code.
+            await import(corlibname);
+        }
+        const dataUrl = URL.createObjectURL(new Blob([programOutput], { type: 'application/javascript' }));
+        const asm = (await import(dataUrl)).default;
+        if (asm.entryPoint && typeof asm.entryPoint === 'function') {
+            // Call the entry point of the transpiled program
+            asm.entryPoint();
+        }
     }
 
     const handleEditorChange = (value: string | undefined) => {
@@ -61,13 +84,22 @@ export function TranspileView() {
                     }}
                 />
             </div>
-            <button
-                onClick={handleTranspile}
-                className="transpile-button"
-                title="Transpile the C# code to JavaScript"
-            >
-                →
-            </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '10px' }}>
+                <button
+                    onClick={handleTranspile}
+                    className="transpile-button"
+                    title="Transpile the C# code to JavaScript"
+                >
+                    →
+                </button>
+                <button
+                    onClick={runOutput}
+                    className="run-button"
+                    title="Run the transpiled JavaScript code"
+                >
+                    ▶
+                </button>
+            </div>
             <div className="editor-container">
                 <Editor
                     height="100%"

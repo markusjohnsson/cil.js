@@ -551,7 +551,7 @@ namespace CilJs.JsTranslation
                                 // unboxed value type when a boxed value type is passed as the this pointer 
                                 // to a virtual method whose implementation is provided by the unboxed value type.
 
-                                arglist[0] = JSFactory.Call(JSFactory.Identifier("CILJS", "convertBoxToPointerAsNeeded"), arglist[0]);
+                                arglist[0] = JSFactory.Call(JSFactory.Identifier("CILJS", "boxToPointer"), arglist[0]);
                             }
                             else if (
                                 firstArgNode.ResultType.IsGenericType &&

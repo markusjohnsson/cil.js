@@ -41,7 +41,7 @@ body {
     /* Allow flexbox to shrink */
 }
 
-.transpile-button {
+button {
     font-family: 'PT Serif', serif;
     font-size: 16px;
     text-transform: uppercase;

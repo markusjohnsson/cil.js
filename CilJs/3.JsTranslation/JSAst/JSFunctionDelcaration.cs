@@ -42,11 +42,7 @@ namespace CilJs.JSAst
                 }
             }
 
-            emitter.EmitString(")");
-
-            emitter.EmitNewLineAndIndentation();
-
-            emitter.EmitString("{");
+            emitter.EmitString(") {");
             emitter.Formatting.IncreaseIndentation();
 
             {
@@ -66,14 +62,14 @@ namespace CilJs.JSAst
                 
                 if (Body != null)
                 {
-                    var lastPos = 0L;
+                    // var lastPos = 0L;
 
                     foreach (var p in Body)
                     {
-                        if (emitter.Position != lastPos)
-                            emitter.EmitNewLineAndIndentation();
+                        // if (emitter.Position != lastPos)
+                        //     emitter.EmitNewLineAndIndentation();
 
-                        lastPos = emitter.Position;
+                        // lastPos = emitter.Position;
 
                         emitter.Emit(p);
                     }

@@ -46,12 +46,15 @@ namespace CilJs.JSAst
                 return;
             }
 
+            if (false == Expression.WillEmit)
+                return;
+
             emitter.EmitNewLineAndIndentation();
 
             var loc = emitter.Position;
             Expression.Emit(emitter);
 
-            if (loc != emitter.Position)
+            if (loc != emitter.Position) // this could be removed if WillEmit is implemented correctly
                 emitter.EmitString(";");
 
         }

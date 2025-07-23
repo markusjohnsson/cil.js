@@ -105,7 +105,10 @@ function isInt64(obj: any): obj is CilJsLong {
 
 export function nop() { };
 
-export let next_hash = 1;
+let next_hash = 1;
+export function getHashCode<T extends { _ciljs_hash?: number }>(o: T) {
+    return o._ciljs_hash || (o._ciljs_hash = next_hash++);
+}
 
 let asm0: CilJsAssembly;
 const assemblies: { [name: string]: CilJsAssembly; } = {};
@@ -128,6 +131,10 @@ export function declareAssembly(name: string, asm: CilJsAssembly) {
     if (name == "mscorlib")
         asm0 = asm;
     assemblies[name] = asm;
+}
+
+export function unloadAssembly(name: string) {
+    delete assemblies[name];
 }
 
 export function findAssembly(name: string) {
@@ -450,7 +457,7 @@ export function ldelemRef(array: CilJsArray, index: number) {
 }
 
 
-export function convertBoxToPointerAsNeeded(o: CilJsBox | CilJsPointer): CilJsPointer {
+export function boxToPointer(o: CilJsBox | CilJsPointer): CilJsPointer {
     if (isBoxed(o)) {
         return {
             'r': function () { return o.boxed; },
@@ -714,4 +721,3 @@ export let consoleWriteLine = function consoleWriteLine(managedStr: CilJsString)
 export function setConsoleWriter(f: (s: CilJsString) => void) {
     consoleWriteLine = f;
 }
-

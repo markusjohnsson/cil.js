@@ -48,6 +48,10 @@ namespace CilJs.JSAst
             }
         }
 
+        override public bool WillEmit
+        {
+            get { return Value != null || ForceDeclaration; }
+        }
 
         public override IEnumerable<JSExpression> GetChildren()
         {

@@ -31,7 +31,7 @@ namespace CilJs.TestRunner
             public bool sourceMap = true;
         }
 
-        private static string jsCorlib;
+        private static string jsCorlibText;
 
         private static readonly object corlibGate = new object();
 
@@ -50,12 +50,13 @@ namespace CilJs.TestRunner
 
             lock (corlibGate)
             {
-                if (jsCorlib == null)
+                if (jsCorlibText == null)
                 {
-                    // translate corlib only if it, or the compiler, has been built since last run
+                    // translate corlib only if it, or the compiler, or testrunner has been built since last run
                     if (!File.Exists(corlibOutput) ||
                         File.GetLastWriteTime(corlib) > File.GetLastWriteTime(corlibOutput) ||
-                        File.GetLastWriteTime(typeof(Compiler).GetTypeInfo().Assembly.Location) > File.GetLastWriteTime(corlibOutput))
+                        File.GetLastWriteTime(typeof(Compiler).GetTypeInfo().Assembly.Location) > File.GetLastWriteTime(corlibOutput) ||
+                        File.GetLastWriteTime(typeof(TestRunner).GetTypeInfo().Assembly.Location) > File.GetLastWriteTime(corlibOutput))
                     {
                         CilToJavaScript(corlib, null, null, corlibOutput, null, ciljsRefs, errors, sourceMaps: true);
 
@@ -66,7 +67,7 @@ namespace CilJs.TestRunner
 
                     }
 
-                    jsCorlib = File.ReadAllText(corlibOutput);
+                    jsCorlibText = File.ReadAllText(corlibOutput);
                 }
             }
 
@@ -170,7 +171,7 @@ namespace CilJs.TestRunner
 
                 int jsExitCode;
                 jsOutput = scriptRunner.ExecuteJs(
-                    jsCorlib,
+                    jsCorlibText,
                     ciljsProgram,
                     entryPoint,
                     out jsExitCode,
@@ -285,6 +286,8 @@ namespace CilJs.TestRunner
                 settings.TextWriter = writer;
                 settings.SourceMapTextWriter = sourceMapWriter;
                 settings.OutputILComments = true;
+                settings.TargetModuleMode = TargetModuleMode.EcmaScript;
+                settings.RuntimeModuleName = "../CilJs.Runtime/lib/Runtime.js"; 
 
                 var compiler = new Compiler(settings);
 

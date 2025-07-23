@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -24,12 +25,55 @@ namespace CilJs.JsTranslation
             var name = "asm" + world.IndexOf(asm);
             var ifier = JSFactory.Identifier(name);
 
-            yield return new JSVariableDelcaration { Name = "CILJS", ForceDeclaration = true, Value = JSFactory.Call(JSFactory.Identifier("require"), JSFactory.String("../CilJs.Runtime/Runtime")) }.ToStatement();
-            yield return new JSVariableDelcaration { Name = name, ForceDeclaration = true, Value = new JSObjectLiteral() }.ToStatement();
-            yield return new JSVariableDelcaration { Name = "asm", ForceDeclaration = true, Value = JSFactory.Identifier(name) }.ToStatement();
+            var runtimeModuleName = context.Settings.RuntimeModuleName;
+
+            if (runtimeModuleName != null)
+            {
+                if (context.Settings.TargetModuleMode == TargetModuleMode.CommonJS)
+                {
+                    yield return new JSVariableDelcaration
+                    {
+                        Name = "CILJS",
+                        ForceDeclaration = true,
+                        Value = JSFactory.Call(
+                            JSFactory.Identifier("require"),
+                            JSFactory.String(runtimeModuleName))
+                    }.ToStatement();
+                }
+                else if (context.Settings.TargetModuleMode == TargetModuleMode.EcmaScript)
+                {
+                    yield return new JSImportAllStatement
+                    {
+                        ModuleName = runtimeModuleName,
+                        ImportName = "CILJS"
+                    };
+                }
+            }
+            else
+            {
+                yield return new JSVariableDelcaration
+                {
+                    Name = "CILJS",
+                    ForceDeclaration = true,
+                    Value = JSFactory.Identifier("window", "CILJS")
+                }.ToStatement();
+            }
+
+            yield return new JSVariableDelcaration
+            {
+                Name = name,
+                ForceDeclaration = true,
+                Value = new JSObjectLiteral()
+            }.ToStatement();
+            yield return new JSVariableDelcaration
+            {
+                Name = "asm",
+                ForceDeclaration = true,
+                Value = JSFactory.Identifier(name)
+            }.ToStatement();
 
             foreach (var refAsm in asm.ReflectionAssembly.GetReferencedAssemblies())
-                yield return new JSVariableDelcaration 
+                yield return new JSVariableDelcaration
                 {
                     Name = "asm" + world.TakeWhile(c => c.ReflectionAssembly.GetName().FullName != refAsm.FullName).Count(),
                     ForceDeclaration = true,
@@ -39,18 +83,29 @@ namespace CilJs.JsTranslation
             foreach (var s in GetBody(world, asm).Select(JSFactory.Statement))
                 yield return s;
 
-            yield return new JSIfStatement
+
+            if (context.Settings.TargetModuleMode == TargetModuleMode.CommonJS)
             {
-                Condition = JSFactory.Binary(JSFactory.Identifier("typeof module"), "!=", JSFactory.Literal("undefined")),
-                Statements =
+                yield return new JSIfStatement
                 {
-                    JSFactory
-                        .Assignment(
-                            JSFactory.Identifier("module", "exports"),
-                            ifier)
-                        .ToStatement()
-                }
-            };
+                    Condition = JSFactory.Binary(JSFactory.Identifier("typeof module"), "!=", JSFactory.Literal("undefined")),
+                    Statements =
+                    {
+                        JSFactory
+                            .Assignment(
+                                JSFactory.Identifier("module", "exports"),
+                                ifier)
+                            .ToStatement()
+                    }
+                };
+            }
+            else if (context.Settings.TargetModuleMode == TargetModuleMode.EcmaScript)
+            {
+                yield return new JSExportDefaultStatement
+                {
+                    Expression = ifier
+                };
+            }
         }
 
         private IEnumerable<JSExpression> GetBody(List<CilAssembly> world, CilAssembly asm)
@@ -78,7 +133,7 @@ namespace CilJs.JsTranslation
                     yield return new JSLineComment
                     {
                         Text =
-                        string.Format("{0}{1} {2}.{3}{4}({5})",
+                        string.Format("{0}{1} {2}.{3}{4}({5}) ",
                             rmtd.IsStatic ? "static " : "",
                             mtdInfo != null ? mtdInfo.ReturnType.ToString() : null,
                             method.DeclaringType.Name,

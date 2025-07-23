@@ -7,12 +7,12 @@ namespace CilJs.JSAst
     class Formatting
     {
         private int indentationLevel;
-        
+
         public void IncreaseIndentation() { indentationLevel++; UpdateIndentation(); }
         public void DecreaseIndentation() { indentationLevel--; UpdateIndentation(); }
 
         private string indent = string.Empty;
-        
+
         private void UpdateIndentation()
         {
             indent = new string(' ', 4 * indentationLevel);
@@ -28,7 +28,7 @@ namespace CilJs.JSAst
         }
     }
 
-    abstract class JSExpression 
+    abstract class JSExpression
     {
         public sealed override string ToString()
         {
@@ -42,6 +42,11 @@ namespace CilJs.JSAst
         public abstract void Emit(Emitter emitter);
 
         public abstract IEnumerable<JSExpression> GetChildren();
+
+        public virtual bool WillEmit
+        {
+            get { return true; }
+        }
 
         public IEnumerable<JSExpression> GetChildrenRecursive(Func<JSExpression, bool> descend)
         {

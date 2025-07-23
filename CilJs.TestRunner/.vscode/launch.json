@@ -23,7 +23,7 @@
             "type": "node",
             "cwd": "${workspaceRoot}",
             "request": "launch",
-            "program": "${workspaceRoot}/NodeRunner.js"
+            "program": "${workspaceRoot}/NodeRunner.mjs"
         }
     ]
 }

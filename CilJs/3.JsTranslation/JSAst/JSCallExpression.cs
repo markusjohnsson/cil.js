@@ -45,7 +45,6 @@ namespace CilJs.JSAst
             }
             emitter.EmitString(")");
             
-
             emitter.Formatting.DecreaseIndentation();
         }
 

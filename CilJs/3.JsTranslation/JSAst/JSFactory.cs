@@ -87,6 +87,8 @@ namespace CilJs.JSAst
 
         public static JSStatement Statement(JSExpression s)
         {
+            if (s is JSStatement)
+                return (JSStatement)s;
             return new JSExpressionStatement(s);
         }
 

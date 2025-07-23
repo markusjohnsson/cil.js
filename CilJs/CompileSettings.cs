@@ -73,5 +73,25 @@ namespace CilJs
             get;
             set;
         }
+
+        // If null, the runtime module will not be imported and must be provided as a global.
+        public string RuntimeModuleName
+        {
+            get;
+            set;
+        } = "CilJs/Runtime";
+
+        public TargetModuleMode TargetModuleMode
+        {
+            get;
+            set;
+        } = TargetModuleMode.CommonJS;
+    }
+
+    public enum TargetModuleMode
+    {
+        CommonJS,
+        EcmaScript,
+        None
     }
 }

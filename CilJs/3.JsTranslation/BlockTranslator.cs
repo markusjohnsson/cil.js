@@ -222,7 +222,7 @@ namespace CilJs.JsTranslation
 
                     foreach (var location in locations)
                     {
-                        block.Statements.Insert(index, JSFactory.Assignment(location.Name, exceptionObject).ToStatement());
+                        block.Statements.Insert(index, JSFactory.LocalVariableAssignment(location.Name, exceptionObject).ToStatement());
                     }
                 }
 

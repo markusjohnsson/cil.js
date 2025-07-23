@@ -6,7 +6,7 @@
     "configurations": [
         {
             "name": "NodeRunner",
-            "program": "${workspaceFolder}/CilJs.TestRunner/NodeRunner.js",
+            "program": "${workspaceFolder}/CilJs.TestRunner/NodeRunner.mjs",
             "request": "launch",
             "skipFiles": [
                 "<node_internals>/**"
@@ -46,7 +46,7 @@
             "skipFiles": [
                 "<node_internals>/**"
             ],
-            "program": "${workspaceFolder}/CilJs.TestRunner/NodeRunner.js",
+            "program": "${workspaceFolder}/CilJs.TestRunner/NodeRunner.mjs",
             "outFiles": [
                 "${workspaceFolder}/**/*.js"
             ]

@@ -1,140 +1,136 @@
 
-var CILJS = require("../CilJs.Runtime/Runtime");
+import * as CILJS from '../CilJs.Runtime/lib/Runtime.js';
 var asm1 = {};
 var asm = asm1;
 var asm0 = CILJS.findAssembly("mscorlib");
-asm.FullName = "Negate.cs.ciljs, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";/* static System.Void Program.Main()*/
+asm.FullName = "Negate.cs.ciljs, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null";
 
-asm.x6000001 = function Main()
-{
-    
+/* static System.Void Program.Main() */
+asm.x6000001 = function Main() {
     CILJS.initBaseTypes();
+    
     /* IL_00: nop  */
+    
     /* IL_01: ldc.i4.s 123 */
     /* IL_03: call Void Neg(System.Int32) */
-    
     asm1.x6000002(123);
+    
     /* IL_08: nop  */
+    
     /* IL_09: ldc.i4.s 133 */
     /* IL_0B: call Void Neg(System.Int32) */
-    
     asm1.x6000002(-123);
+    
     /* IL_10: nop  */
+    
     /* IL_11: ldc.i4 444123 */
     /* IL_16: call Void Neg(System.Int32) */
-    
     asm1.x6000002(444123);
+    
     /* IL_1B: nop  */
+    
     /* IL_1C: ldc.i4 -518495 */
     /* IL_21: call Void Neg(System.Int32) */
-    
     asm1.x6000002(-518495);
+    
     /* IL_26: nop  */
+    
     /* IL_27: ldc.r8 123 */
     /* IL_30: call Void Neg(System.Double) */
-    
     asm1.x6000003(123);
+    
     /* IL_35: nop  */
+    
     /* IL_36: ldc.r8 -123 */
     /* IL_3F: call Void Neg(System.Double) */
-    
     asm1.x6000003(-123);
+    
     /* IL_44: nop  */
+    
     /* IL_45: ldc.r8 444123 */
     /* IL_4E: call Void Neg(System.Double) */
-    
     asm1.x6000003(444123);
+    
     /* IL_53: nop  */
+    
     /* IL_54: ldc.r8 -518495 */
     /* IL_5D: call Void Neg(System.Double) */
-    
     asm1.x6000003(-518495);
+    
     /* IL_62: nop  */
+    
     /* IL_63: ret  */
-    
     return ;
-};;/* static System.Void Program.Neg(Int32)*/
+};
 
-asm.x6000002 = function Neg(arg0)
-{
+/* static System.Void Program.Neg(Int32) */
+asm.x6000002 = function Neg(arg0) {
     var t0;
-    
     t0 = asm0["System.Int32"]();
+    
     /* IL_00: nop  */
+    
     /* IL_01: ldarg.0  */
     /* IL_02: neg  */
     /* IL_03: box System.Int32 */
     /* IL_08: call Void WriteLine(System.Object) */
+    asm0.x6000074(CILJS.makeBox((-(arg0)),t0));
     
-    asm0.x6000072(CILJS.makeBox((-(arg0)),t0));
     /* IL_0D: nop  */
+    
     /* IL_0E: ret  */
-    
     return ;
-};;/* static System.Void Program.Neg(Double)*/
+};
 
-asm.x6000003 = function Neg(arg0)
-{
+/* static System.Void Program.Neg(Double) */
+asm.x6000003 = function Neg(arg0) {
     var t0;
-    
     t0 = asm0["System.Double"]();
+    
     /* IL_00: nop  */
+    
     /* IL_01: ldarg.0  */
     /* IL_02: neg  */
     /* IL_03: box System.Double */
     /* IL_08: call Void WriteLine(System.Object) */
+    asm0.x6000074(CILJS.makeBox((-(arg0)),t0));
     
-    asm0.x6000072(CILJS.makeBox((-(arg0)),t0));
     /* IL_0D: nop  */
-    /* IL_0E: ret  */
     
+    /* IL_0E: ret  */
     return ;
-};;/*  Program..ctor()*/
+};
 
-asm.x6000004 = function _ctor(arg0)
-{
+/*  Program..ctor() */
+asm.x6000004 = function _ctor(arg0) {
+    
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
-    /* IL_06: nop  */
-    /* IL_07: ret  */
     
+    /* IL_06: nop  */
+    
+    /* IL_07: ret  */
     return ;
-};;
+};
 asm.Program = CILJS.declareType(
     [],
-    function ()
-    {
-        
+    function () {
         return asm0["System.Object"]();
     },
-    function (type)
-    {
-        
+    function (type) {
         type.init = CILJS.nop;
-        
         CILJS.initType(type,asm,"Program",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm1.t2000002",null);
-        
         type.TypeMetadataName = "asm1.t2000002";
-        
-        CILJS.declareVirtual(type,"asm0.x600009b",asm0,"x600009b");
-        
-        CILJS.declareVirtual(type,"asm0.x600009e",asm0,"x600009e");
-        
-        CILJS.declareVirtual(type,"asm0.x600009f",asm0,"x600009f");
+        CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
+        CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
+        CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
     },
-    function ()
-    {
-        
-        return function Program()
-        {
-            
+    function () {
+        return function Program() {
             Program.init();
         };
     });
 asm.entryPoint = asm.x6000001;
 CILJS.declareAssembly("Negate.cs.ciljs",asm);
-if (typeof module != "undefined"){
-    
-    module.exports = asm1;
-}
+export default asm1;
 //# sourceMappingURL=Negate.cs.ciljs.exe.js.map

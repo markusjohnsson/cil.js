@@ -24,7 +24,7 @@ namespace CilJs.TestRunner
             File.WriteAllText("corlib.ciljs.js", jsCorlib);
             File.WriteAllText("program.js", jsProgram);
 
-            psi.Arguments = "NodeRunner.js";
+            psi.Arguments = "NodeRunner.mjs";
 
             // psi.Arguments = "-e \"" + jsCorlib + jsProgram + "\"";
 
@@ -32,6 +32,11 @@ namespace CilJs.TestRunner
 
             var output = process.StandardOutput.ReadToEnd();
             var error = process.StandardError.ReadToEnd();
+
+            if (!string.IsNullOrEmpty(error))
+            {
+                Console.WriteLine("Error: " + error);
+            }
 
             process.WaitForExit(5000);
 

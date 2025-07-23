@@ -87,9 +87,6 @@ server.Run();
     if (errors.Count > 0)
         return (string.Empty, errors);
 
-    Console.WriteLine(programText.Length);
-    Console.WriteLine(programOutput.Length);
-
     programOutput.Seek(0, SeekOrigin.Begin);
 
     using var writer = new StringWriter();
@@ -100,6 +97,9 @@ server.Run();
     settings.OutputRuntimeJs = false;
     settings.OutputFileName = "TranspiledProgram.js";
     settings.OutputILComments = true;
+    settings.TargetModuleMode = TargetModuleMode.EcmaScript;
+    settings.KeepFlatExpressions = false;
+    settings.RuntimeModuleName = null;  //"../CilJs.Runtime/Runtime";
 
     var compiler = new Compiler(settings);
     var result = compiler.Compile();

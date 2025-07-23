@@ -6,7 +6,7 @@ using System.Text;
 
 namespace CilJs.JSAst
 {
-    class JSLineComment: JSExpression
+    class JSLineComment : JSExpression
     {
         public string Text { get; set; }
 
@@ -15,11 +15,12 @@ namespace CilJs.JSAst
             var first = true;
             foreach (var t in Text.Split('\n'))
             {
-                if (first == false)
+                if (first)
                     emitter.EmitNewLineAndIndentation();
 
                 first = false;
 
+                emitter.EmitNewLineAndIndentation();
                 emitter.EmitString("/* ");
                 emitter.EmitString(t.Replace("*/", "* /"));
                 emitter.EmitString("*/");

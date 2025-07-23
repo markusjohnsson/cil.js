@@ -12,7 +12,7 @@ namespace System
         [JsImport("function (a, b) { return Number(a === b); }")]
         private extern static bool ReferenceEqualsImpl(object a, object b);
 
-        [JsImport("function (o) { return o.hash || (o.hash = CILJS.next_hash++); }")]
+        [JsImport("CILJS.getHashCode")]
         private static extern int GetHashCode(object o);
 
         [JsReplace("{0}")]
