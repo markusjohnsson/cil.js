@@ -96,7 +96,7 @@ namespace CilJs.Ast
             Debug.Assert(mi.IsVirtual == false);
             
             if (replaceAttribute != null && importAttribute != null)
-                throw new InvalidOperationException("Cannot set both replacement and import on single attribute");
+                throw new InvalidOperationException("Cannot set both replacement and import on single method.");
 
             if (replaceAttribute != null)
             {

@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import Editor from '@monaco-editor/react';
 import * as CILJS from '../../CilJs.Runtime/Runtime';
 
-(window as any).CILJS = CILJS; 
+(window as any).CILJS = CILJS;
 let corlibLoaded = false;
 let corlibname = './public/corlib.js';
 
 const initialCode = `
 using System;
+
 public class Program
 {
     public static void Main()
@@ -20,8 +21,20 @@ public class Program
 
 export function TranspileView() {
 
-    const [programText, setProgramText] = React.useState(initialCode);
-    const [programOutput, setProgramOutput] = React.useState('');
+    const [programText, setProgramText] = useState(initialCode);
+    const [transpiledCode, setTranspiledCode] = useState('');
+    const [consoleOutput, setConsoleOutput] = useState<string[]>([]);
+    const [displayConsole, setDisplayConsole] = useState(false);
+
+    useEffect(
+        () => {
+            CILJS.setConsoleWriter(
+                (message: CILJS.CilJsString) => {
+                    setConsoleOutput((prev) => [...prev, message.jsstr]);
+                }
+            );
+        },
+        []);
 
     async function handleTranspile() {
 
@@ -38,7 +51,9 @@ export function TranspileView() {
         }
 
         const data = await response.json();
-        setProgramOutput(data.result || data.errors.join('\n'));
+        setTranspiledCode(data.result || data.errors.join('\n'));
+        setConsoleOutput([]);
+        setDisplayConsole(false);
     }
 
     async function runOutput() {
@@ -49,12 +64,13 @@ export function TranspileView() {
             // when we run the transpiled JavaScript code.
             await import(corlibname);
         }
-        const dataUrl = URL.createObjectURL(new Blob([programOutput], { type: 'application/javascript' }));
+        const dataUrl = URL.createObjectURL(new Blob([transpiledCode], { type: 'application/javascript' }));
         const asm = (await import(dataUrl)).default;
         if (asm.entryPoint && typeof asm.entryPoint === 'function') {
             // Call the entry point of the transpiled program
             asm.entryPoint();
         }
+        setDisplayConsole(true);
     }
 
     const handleEditorChange = (value: string | undefined) => {
@@ -84,7 +100,7 @@ export function TranspileView() {
                     }}
                 />
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '10px' }}>
+            <div className="button-bar">
                 <button
                     onClick={handleTranspile}
                     className="transpile-button"
@@ -95,7 +111,7 @@ export function TranspileView() {
                 <button
                     onClick={runOutput}
                     className="run-button"
-                    title="Run the transpiled JavaScript code"
+                    title="Run the transpiled JavaScript code in browser"
                 >
                     ▶
                 </button>
@@ -103,8 +119,8 @@ export function TranspileView() {
             <div className="editor-container">
                 <Editor
                     height="100%"
-                    defaultLanguage="javascript"
-                    value={programOutput}
+                    defaultLanguage={displayConsole ? 'console' : 'javascript'}
+                    value={displayConsole ? consoleOutput.join('\n') : transpiledCode}
                     theme="vs-dark"
                     options={{
                         minimap: { enabled: false },
@@ -119,6 +135,27 @@ export function TranspileView() {
                         cursorStyle: 'line',
                     }}
                 />
+                <div
+                    className="console-toggle"
+                    title="Toggle between console output and transpiled code"
+                >
+                    <label>
+                        <input
+                            type="radio"
+                            checked={displayConsole}
+                            onChange={(e) => setDisplayConsole(e.target.checked)}
+                        />
+                        Console
+                    </label>
+                    <label>
+                        <input
+                            type="radio"
+                            checked={!displayConsole}
+                            onChange={(e) => setDisplayConsole(!e.target.checked)}
+                        />
+                        Transpiled Code
+                    </label>
+                </div>
             </div>
         </div>
     );
@@ -137,6 +174,7 @@ export function App() {
                     <p>To get started, write your C# code in the editor below and click the arrow button to transpile it to JavaScript.</p>
                 </div>
             </header>
+            <div id="user-program-root"></div>
             <TranspileView />
         </div>
     );

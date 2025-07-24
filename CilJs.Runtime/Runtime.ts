@@ -36,7 +36,7 @@ type CilJsMethodMap = Dict<() => Function>;
 
 type CilJsLong = Uint32Array;
 
-type CilJsString = {
+export type CilJsString = {
     jsstr: string;
 }
 

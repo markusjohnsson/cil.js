@@ -18,6 +18,7 @@ body {
 .app-header img {
     width: 200px;
     height: auto;
+    vertical-align: bottom;
 }
 
 .app-header-content {
@@ -34,10 +35,18 @@ body {
     /* Allow flexbox to shrink */
 }
 
+.button-bar {
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px;
+    margin-top: 10px;
+}
+
 .editor-container {
     height: 100%;
     flex: 1;
     min-width: 0;
+    position: relative;
     /* Allow flexbox to shrink */
 }
 
@@ -62,12 +71,28 @@ button {
     background-color: #555;
 }
 
+.console-toggle {
+    position: absolute;
+    bottom: 100%;
+    right: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 5px;
+}
+
 /* Mobile styles */
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
     .transpile-view {
         flex-direction: column;
         gap: 15px;
         padding: 15px;
+    }
+
+    .button-bar {
+        flex-direction: row;
+        gap: 10px;
+        margin-top: 0;
     }
 
     .editor-container {
