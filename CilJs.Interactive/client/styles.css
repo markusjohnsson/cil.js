@@ -52,7 +52,8 @@ body {
     flex: 1;
     min-width: 0;
     position: relative;
-    /* Allow flexbox to shrink */
+    display: flex;
+    flex-direction: column;
 }
 
 button {
@@ -77,13 +78,19 @@ button {
 }
 
 .console-toggle {
-    position: absolute;
-    bottom: 100%;
-    right: 20px;
     display: flex;
-    flex-direction: row;
+    flex-direction: row-reverse;
     gap: 10px;
-    padding: 5px;
+    margin: 5px;
+    text-align: right;
+}
+
+.editor-toolbar {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 10px;
+    margin: 5px;
+    text-align: right;
 }
 
 .settings-panel {

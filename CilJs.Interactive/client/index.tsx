@@ -2,27 +2,11 @@ import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import Editor from '@monaco-editor/react';
 import * as CILJS from '../../CilJs.Runtime/Runtime';
+import { samples } from './samples';
 
 (window as any).CILJS = CILJS;
 let corlibLoaded = false;
 let corlibname = './public/corlib.js';
-
-const samples = [`
-using System;
-using CilJs.Runtime.TranslatorServices;
-
-public class Program
-{
-    [JsReplace("alert({0})")]
-    public static extern void Alert(string s);
-
-    public static void Main()
-    {
-        Alert("Hello World");
-        Console.WriteLine("Hello");
-    }
-}
-`];
 
 type CompileSettings = {
     flatExpressions: boolean;
@@ -31,7 +15,7 @@ type CompileSettings = {
 
 export function TranspileView() {
 
-    const [programText, setProgramText] = useState(samples[0]);
+    const [programText, setProgramText] = useState(samples[0].programText);
     const [transpiledCode, setTranspiledCode] = useState('');
     const [consoleOutput, setConsoleOutput] = useState<string[]>([]);
     const [displayConsole, setDisplayConsole] = useState(false);
@@ -45,6 +29,7 @@ export function TranspileView() {
         () => {
             CILJS.setConsoleWriter(
                 (message: CILJS.CilJsString) => {
+                    console.log(message.jsstr);
                     setConsoleOutput((prev) => [...prev, message.jsstr]);
                 }
             );
@@ -95,6 +80,22 @@ export function TranspileView() {
     return (
         <div className="transpile-view">
             <div className="editor-container">
+                <div
+                    className="editor-toolbar"
+                >
+                    <select
+                        onChange={e => {
+                            const selectedSample = samples.find(s => s.name === e.target.value);
+                            if (selectedSample) {
+                                setProgramText(selectedSample.programText);
+                            }
+                        }}
+                    >
+                        {
+                            samples.map(s => <option key={s.name} value={s.name}>{s.name}</option>)
+                        }
+                    </select>
+                </div>
                 <Editor
                     height="100%"
                     defaultLanguage="csharp"
@@ -160,24 +161,6 @@ export function TranspileView() {
                 </button>
             </div>
             <div className="editor-container">
-                <Editor
-                    height="100%"
-                    defaultLanguage={displayConsole ? 'console' : 'javascript'}
-                    value={displayConsole ? consoleOutput.join('\n') : transpiledCode}
-                    theme="vs-dark"
-                    options={{
-                        minimap: { enabled: false },
-                        fontSize: 14,
-                        wordWrap: 'on',
-                        automaticLayout: true,
-                        scrollBeyondLastLine: false,
-                        renderLineHighlight: 'line',
-                        selectOnLineNumbers: true,
-                        roundedSelection: false,
-                        readOnly: true,
-                        cursorStyle: 'line',
-                    }}
-                />
                 <div
                     className="console-toggle"
                     title="Toggle between console output and transpiled code"
@@ -199,6 +182,24 @@ export function TranspileView() {
                         Transpiled Code
                     </label>
                 </div>
+                <Editor
+                    height="100%"
+                    defaultLanguage={displayConsole ? 'console' : 'javascript'}
+                    value={displayConsole ? consoleOutput.join('\n') : transpiledCode}
+                    theme="vs-dark"
+                    options={{
+                        minimap: { enabled: false },
+                        fontSize: 14,
+                        wordWrap: 'on',
+                        automaticLayout: true,
+                        scrollBeyondLastLine: false,
+                        renderLineHighlight: 'line',
+                        selectOnLineNumbers: true,
+                        roundedSelection: false,
+                        readOnly: true,
+                        cursorStyle: 'line',
+                    }}
+                />
             </div>
         </div >
     );
