@@ -35,7 +35,7 @@ server
             {
                 return Results.BadRequest(new { Message = "Program text cannot be empty." });
             }
-            var (resultText, errors) = Transpile(programText);
+            var (resultText, errors) = Transpile(programText, request.Settings);
 
             return Results.Ok(new
             {
@@ -54,7 +54,7 @@ server
         {
             var programText = @"public class Program { public static void Main() { System.Console.WriteLine(""Hello World""); } }";
 
-            var (resultText, errors) = Transpile(programText);
+            var (resultText, errors) = Transpile(programText, new TranspileSettings(false, true));
 
             return Results.Ok(new
             {
@@ -70,7 +70,7 @@ server
 
 server.Run();
 
-(string resultText, List<string> errors) Transpile(string programText)
+(string resultText, List<string> errors) Transpile(string programText, TranspileSettings userSettings)
 {
     using var programOutput = new MemoryStream();
     var errors = new List<string>();
@@ -96,9 +96,9 @@ server.Run();
     settings.TextWriter = writer;
     settings.OutputRuntimeJs = false;
     settings.OutputFileName = "TranspiledProgram.js";
-    settings.OutputILComments = true;
+    settings.OutputILComments = userSettings.IlComments;
     settings.TargetModuleMode = TargetModuleMode.EcmaScript;
-    settings.KeepFlatExpressions = false;
+    settings.KeepFlatExpressions = userSettings.FlatExpressions;
     settings.RuntimeModuleName = null;  //"../CilJs.Runtime/Runtime";
 
     var compiler = new Compiler(settings);
@@ -133,4 +133,5 @@ void CSharpToCil(string programText, string outputName, Stream output, List<stri
 
 }
 
-record TranspileRequest(string ProgramText);
+record TranspileSettings(bool FlatExpressions, bool IlComments);
+record TranspileRequest(string ProgramText, TranspileSettings Settings);

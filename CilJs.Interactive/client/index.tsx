@@ -7,24 +7,39 @@ import * as CILJS from '../../CilJs.Runtime/Runtime';
 let corlibLoaded = false;
 let corlibname = './public/corlib.js';
 
-const initialCode = `
+const samples = [`
 using System;
+using CilJs.Runtime.TranslatorServices;
 
 public class Program
 {
+    [JsReplace("alert({0})")]
+    public static extern void Alert(string s);
+
     public static void Main()
     {
-        Console.WriteLine("Hello World");
+        Alert("Hello World");
+        Console.WriteLine("Hello");
     }
 }
-`;
+`];
+
+type CompileSettings = {
+    flatExpressions: boolean;
+    ilComments: boolean;
+}
 
 export function TranspileView() {
 
-    const [programText, setProgramText] = useState(initialCode);
+    const [programText, setProgramText] = useState(samples[0]);
     const [transpiledCode, setTranspiledCode] = useState('');
     const [consoleOutput, setConsoleOutput] = useState<string[]>([]);
     const [displayConsole, setDisplayConsole] = useState(false);
+    const [settingsPanelOpen, setSettingsPanelOpen] = useState(false);
+    const [transpileSettings, setTranspileSettings] = useState<CompileSettings>({
+        flatExpressions: false,
+        ilComments: true
+    });
 
     useEffect(
         () => {
@@ -43,7 +58,7 @@ export function TranspileView() {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ programText })
+            body: JSON.stringify({ programText, settings: transpileSettings })
         });
 
         if (!response.ok) {
@@ -51,9 +66,9 @@ export function TranspileView() {
         }
 
         const data = await response.json();
-        setTranspiledCode(data.result || data.errors.join('\n'));
-        setConsoleOutput([]);
-        setDisplayConsole(false);
+        setTranspiledCode(data.result || "");
+        setConsoleOutput(data.errors || []);
+        setDisplayConsole(!data.result && data.errors?.length > 0);
     }
 
     async function runOutput() {
@@ -99,14 +114,42 @@ export function TranspileView() {
                         cursorStyle: 'line',
                     }}
                 />
+                {
+                    settingsPanelOpen &&
+                    <div className="settings-panel">
+                        <h3>Transpile Settings</h3>
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={transpileSettings.flatExpressions}
+                                onChange={(e) => setTranspileSettings({ ...transpileSettings, flatExpressions: e.target.checked })}
+                            />
+                            Flat Expressions
+                        </label>
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={transpileSettings.ilComments}
+                                onChange={(e) => setTranspileSettings({ ...transpileSettings, ilComments: e.target.checked })}
+                            />
+                            IL Comments
+                        </label>
+                    </div>
+                }
             </div>
             <div className="button-bar">
+                <button
+                    onClick={() => setSettingsPanelOpen(s => !s)}
+                    title="Transpile settings"
+                >
+                    ⚙︎
+                </button>
                 <button
                     onClick={handleTranspile}
                     className="transpile-button"
                     title="Transpile the C# code to JavaScript"
                 >
-                    →
+                    ⭑
                 </button>
                 <button
                     onClick={runOutput}
@@ -157,7 +200,7 @@ export function TranspileView() {
                     </label>
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
 export function App() {
@@ -171,7 +214,7 @@ export function App() {
                 />
                 <div className="app-header-content">
                     <p>This is a simple interactive environment for cil.js.</p>
-                    <p>To get started, write your C# code in the editor below and click the arrow button to transpile it to JavaScript.</p>
+                    <p>To get started, write your C# code in the editor below and click the ⭑ button to transpile it to JavaScript.</p>
                 </div>
             </header>
             <div id="user-program-root"></div>
