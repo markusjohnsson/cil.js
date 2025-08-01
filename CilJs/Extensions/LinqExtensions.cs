@@ -39,6 +39,27 @@ namespace CilJs
             return -1;
         }
 
+        public static int IndexOf<T>(this IEnumerable<T> source, Predicate<T> predicate)
+        {
+            var i = 0;
+            foreach (var s in source)
+            {
+                if (predicate(s))
+                {
+                    return i;
+                }
+
+                i++;
+            }
+
+            return -1;
+        }
+
+        public static IEnumerable<(int Index, T Value)> Indexed<T>(this IEnumerable<T> source)
+        {
+            return source.Select((item, index) => (index, item));
+        }
+
         public static void ReplaceRange<T>(this List<T> source, T from, T to, IEnumerable<T> replacement)
         {
             var fromIndex = source.IndexOf(from);
@@ -66,6 +87,50 @@ namespace CilJs
         public static IEnumerable<T> Unless<T>(this IEnumerable<T> source, Predicate<T> predicate)
         {
             return source.Where(s => !predicate(s));
+        }
+
+        public static IEnumerable<IGrouping<TKey, T>> SequentialGroupBy<T, TKey>(this IEnumerable<T> source, Func<T, TKey> keySelector)
+        {
+            using var enumerator = source.GetEnumerator();
+            if (!enumerator.MoveNext()) yield break;
+
+            var currentKey = keySelector(enumerator.Current);
+            var currentGroup = new List<T> { enumerator.Current };
+
+            while (enumerator.MoveNext())
+            {
+                var key = keySelector(enumerator.Current);
+                if (!EqualityComparer<TKey>.Default.Equals(key, currentKey))
+                {
+                    yield return new Grouping<TKey, T>(currentKey, currentGroup);
+                    currentKey = key;
+                    currentGroup = new List<T>();
+                }
+                currentGroup.Add(enumerator.Current);
+            }
+
+            if (currentGroup.Count > 0)
+            {
+                yield return new Grouping<TKey, T>(currentKey, currentGroup);
+            }
+        }
+
+        class Grouping<TKey, T> : IGrouping<TKey, T>
+        {
+            private readonly TKey key;
+            private readonly IEnumerable<T> elements;
+
+            public Grouping(TKey key, IEnumerable<T> elements)
+            {
+                this.key = key;
+                this.elements = elements;
+            }
+
+            public TKey Key => key;
+
+            public IEnumerator<T> GetEnumerator() => elements.GetEnumerator();
+
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
         }
     }
 }

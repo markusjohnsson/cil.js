@@ -1,3 +1,4 @@
+using CilJs.Ast;
 using CilJs.JSAst;
 using CilJs.Loading.Model;
 using Managed.Reflection;
@@ -284,5 +285,44 @@ namespace CilJs.JsTranslation
 
             return thisScope;
         }
+        
+        protected int GetStartPosition(Block block)
+        {
+            foreach (var node in block.Ast)
+            {
+                var op = node as OpExpression;
+                if (op != null)
+                    return op.PrefixTraversal().Min(o => o.Position);
+
+                var b = node as ProtectedRegion;
+                if (b != null)
+                    return GetStartPosition(b.TryBlock);
+            }
+
+            throw new NotSupportedException();
+        }
+
+        protected int GetEndPosition(Block block)
+        {
+            return block.Ast
+                .Select(
+                    node =>
+                    {
+                        var op = node as OpExpression;
+                        if (op != null)
+                            return op.PrefixTraversal().Max(o => o.Position);
+
+                        var b = node as ProtectedRegion;
+                        if (b != null)
+                            return GetEndPosition(b.TryBlock);
+
+                        return -1;
+                    })
+                .Max()
+                ;
+
+            throw new NotSupportedException();
+        }
+
     }
 }

@@ -2809,5 +2809,8 @@ asm["Program+<>c"] = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000008;
 CILJS.declareAssembly("YieldGenerators.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=YieldGenerators.cs.ciljs.exe.js.map

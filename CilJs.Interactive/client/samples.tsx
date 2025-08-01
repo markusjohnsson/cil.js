@@ -79,5 +79,30 @@ class Program
         System.Console.WriteLine(typeof(B).GetTypeInfo().BaseType.Equals(typeof(A)));
     }
 }`
+    },
+    {
+        name: "Wasm",
+        programText: `
+using System;
+using CilJs.Runtime.TranslatorServices;
+
+public class Program
+{
+    [Wasm]
+    public static int Add(int a, int b) { return a + b; }
+    
+    [Wasm]
+    public static int Factorial(int n)
+    {
+        if (n <= 1) return 1;
+        return n * Factorial(n - 1);
+    }
+
+    public static void Main()
+    {
+        Console.WriteLine(Add(321, 123));
+        Console.WriteLine(Factorial(10));
+    }
+}`
     }
 ];

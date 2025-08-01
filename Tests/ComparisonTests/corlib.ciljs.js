@@ -149,7 +149,7 @@ asm.x6000007_ = function ToString(arg0) {
             
             loc1 = CILJS.convI8(10);
             
-            asm0.x60001f7();
+            asm0.x60001f8();
             
             
             /* IL_08: ldsfld String Emtpy */
@@ -157,7 +157,7 @@ asm.x6000007_ = function ToString(arg0) {
             
             loc2 = t0.Emtpy;
             
-            asm0.x60001f7();
+            asm0.x60001f8();
             
             
             /* IL_0E: ldsfld String Emtpy */
@@ -9855,7 +9855,7 @@ asm.x60000f7_ = function (T) {
                 /* IL_00: newobj Void .ctor() */
                 /* IL_05: stloc.0  */
                 
-                loc0 = CILJS.newobj(t1,asm0.x60001ff,[null]);
+                loc0 = CILJS.newobj(t1,asm0.x6000200,[null]);
                 
                 
                 /* IL_06: ldloc.0  */
@@ -9901,7 +9901,7 @@ asm.x60000f7_ = function (T) {
                 /* IL_25: newobj Void .ctor(System.Object, System.IntPtr) */
                 /* IL_2A: call Void SortImpl[T](T[], System.Int32, System.Comparison`1[T]) */
                 
-                (asm0.x60000f6(T))(arg0,arg2,CILJS.newobj(t3,asm0.x6000127,[null, loc0, asm0.x6000200]));
+                (asm0.x60000f6(T))(arg0,arg2,CILJS.newobj(t3,asm0.x6000127,[null, loc0, asm0.x6000201]));
                 
                 
                 /* IL_2F: nop  */
@@ -11057,7 +11057,7 @@ asm.x600010b_ = function GetEnumerator(arg0) {
     /* IL_01: ldarg.0  */
     /* IL_02: newobj Void .ctor(System.Array`1[T]) */
     /* IL_07: stloc.0  */
-    loc0 = CILJS.newobj(t1,asm0.x6000201,[null, arg0]);
+    loc0 = CILJS.newobj(t1,asm0.x6000202,[null, arg0]);
     
     /* IL_0A: ldloc.0  */
     /* IL_0B: ret  */
@@ -13820,7 +13820,7 @@ asm.x6000193_ = function GetInstance(arg0) {
             /* IL_07: call Boolean IsUndefined(System.Object) */
             /* IL_0C: stloc.0  */
             
-            loc0 = asm0.x60001f0(arg0.TypeInstance);
+            loc0 = asm0.x60001f1(arg0.TypeInstance);
             
             
             /* IL_0D: ldloc.0  */
@@ -14334,7 +14334,7 @@ asm.x600019c_ = function get_CustomAttributes(arg0) {
     /* IL_00: ldc.i4.s 254 */
     /* IL_02: newobj Void .ctor(System.Int32) */
     /* IL_07: stloc.0  */
-    loc0 = CILJS.newobj(t0,asm0.x6000208,[null, -2]);
+    loc0 = CILJS.newobj(t0,asm0.x6000209,[null, -2]);
     
     /* IL_08: ldloc.0  */
     /* IL_09: ldarg.0  */
@@ -14924,7 +14924,7 @@ asm.x60001a4 = function get_BaseType(arg0) {
             /* IL_0C: call Boolean IsUndefined(System.Object) */
             /* IL_11: brtrue.s IL_23 */
             
-            if (asm0.x60001f0(arg0.ctor.BaseType)){
+            if (asm0.x60001f1(arg0.ctor.BaseType)){
                 
                 __pos__ = 0x23;
                 
@@ -16292,7 +16292,7 @@ asm.x60001c0_ = function get_CustomAttributes(arg0) {
     /* IL_00: ldc.i4.s 254 */
     /* IL_02: newobj Void .ctor(System.Int32) */
     /* IL_07: stloc.0  */
-    loc0 = CILJS.newobj(t0,asm0.x6000211,[null, -2]);
+    loc0 = CILJS.newobj(t0,asm0.x6000212,[null, -2]);
     
     /* IL_08: ldloc.0  */
     /* IL_09: ldarg.0  */
@@ -16558,7 +16558,7 @@ asm.x60001cf_ = function GetInstance(arg0) {
             /* IL_07: call Boolean IsUndefined(System.Object) */
             /* IL_0C: stloc.0  */
             
-            loc0 = asm0.x60001f0(arg0.ManagedInstance);
+            loc0 = asm0.x60001f1(arg0.ManagedInstance);
             
             
             /* IL_0D: ldloc.0  */
@@ -16646,7 +16646,7 @@ asm.x60001d2 = function _ctor(arg0) {
 };
 
 /* static System.Object Marshal.get_Null() */
-asm.x60001e0 = function get_Null() {
+asm.x60001e1 = function get_Null() {
     var loc0;
     
     /* IL_00: nop  */
@@ -16661,10 +16661,10 @@ asm.x60001e0 = function get_Null() {
 };
 
 /* static System.Boolean Object.IsUndefined(Object) */
-asm.x60001f0 = function (o) { return o === void 0; };
+asm.x60001f1 = function (o) { return o === void 0; };
 
 /*  Object..ctor() */
-asm.x60001f1 = function _ctor(arg0) {
+asm.x60001f2 = function _ctor(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -16676,7 +16676,7 @@ asm.x60001f1 = function _ctor(arg0) {
 };
 
 /*  String..ctor() */
-asm.x60001f2 = function _ctor(arg0) {
+asm.x60001f3 = function _ctor(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -16690,15 +16690,15 @@ asm.x60001f2 = function _ctor(arg0) {
 };
 
 /* static  String..cctor() */
-asm.x60001f7_init = function () {
+asm.x60001f8_init = function () {
     (asm0["CilJs.JavaScript.String"]().init)();
-    asm.x60001f7 = asm.x60001f7_;
+    asm.x60001f8 = asm.x60001f8_;
 };
-asm.x60001f7 = function () {
-    asm.x60001f7_init();
-    return asm.x60001f7_();
+asm.x60001f8 = function () {
+    asm.x60001f8_init();
+    return asm.x60001f8_();
 };
-asm.x60001f7_ = function _cctor() {
+asm.x60001f8_ = function _cctor() {
     var t0;
     if (asm0["CilJs.JavaScript.String"]().FieldsInitialized){
         
@@ -16716,15 +16716,15 @@ asm.x60001f7_ = function _cctor() {
 };
 
 /* System.Collections.Generic.IEnumerator`1[System.Object] Array.GetEnumerator() */
-asm.x60001fd_init = function (arg0) {
+asm.x60001fe_init = function (arg0) {
     (asm0["CilJs.JavaScript.Array+<GetEnumerator>d__7"]().init)();
-    asm.x60001fd = asm.x60001fd_;
+    asm.x60001fe = asm.x60001fe_;
 };
-asm.x60001fd = function (arg0) {
-    asm.x60001fd_init(arg0);
-    return asm.x60001fd_(arg0);
+asm.x60001fe = function (arg0) {
+    asm.x60001fe_init(arg0);
+    return asm.x60001fe_(arg0);
 };
-asm.x60001fd_ = function GetEnumerator(arg0) {
+asm.x60001fe_ = function GetEnumerator(arg0) {
     var t0;
     var st_00;
     var st_01;
@@ -16737,7 +16737,7 @@ asm.x60001fd_ = function GetEnumerator(arg0) {
     st_00 = 0;
     
     /* IL_01: newobj Void .ctor(System.Int32) */
-    st_01 = CILJS.newobj(t0,asm0.x6000223,[null, st_00]);
+    st_01 = CILJS.newobj(t0,asm0.x6000224,[null, st_00]);
     
     /* IL_06: dup  */
     st_04 = st_02 = st_01;
@@ -16753,15 +16753,15 @@ asm.x60001fd_ = function GetEnumerator(arg0) {
 };
 
 /* System.Collections.Generic.IEnumerable`1[System.Object] Array.AsEnumerable() */
-asm.x60001fe_init = function (arg0) {
+asm.x60001ff_init = function (arg0) {
     (asm0["CilJs.JavaScript.Array+<AsEnumerable>d__8"]().init)();
-    asm.x60001fe = asm.x60001fe_;
+    asm.x60001ff = asm.x60001ff_;
 };
-asm.x60001fe = function (arg0) {
-    asm.x60001fe_init(arg0);
-    return asm.x60001fe_(arg0);
+asm.x60001ff = function (arg0) {
+    asm.x60001ff_init(arg0);
+    return asm.x60001ff_(arg0);
 };
-asm.x60001fe_ = function AsEnumerable(arg0) {
+asm.x60001ff_ = function AsEnumerable(arg0) {
     var t0;
     var st_00;
     var st_01;
@@ -16774,7 +16774,7 @@ asm.x60001fe_ = function AsEnumerable(arg0) {
     st_00 = -2;
     
     /* IL_02: newobj Void .ctor(System.Int32) */
-    st_01 = CILJS.newobj(t0,asm0.x600021b,[null, st_00]);
+    st_01 = CILJS.newobj(t0,asm0.x600021c,[null, st_00]);
     
     /* IL_07: dup  */
     st_04 = st_02 = st_01;
@@ -16790,7 +16790,7 @@ asm.x60001fe_ = function AsEnumerable(arg0) {
 };
 
 /*  Array..ctor() */
-asm.x60001f8 = function _ctor(arg0) {
+asm.x60001f9 = function _ctor(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -16804,17 +16804,17 @@ asm.x60001f8 = function _ctor(arg0) {
 };
 
 /* System.Int32 <>c__DisplayClass23_0`1.<Sort>b__0(T,T) */
-asm.x6000200_init = function (arg0, arg1, arg2) {
-    (asm0["System.Collections.Generic.IComparer`1"](((arg0.constructor.GenericArguments)["asm0.t2000078"])[0]).init)();
+asm.x6000201_init = function (arg0, arg1, arg2) {
+    (asm0["System.Collections.Generic.IComparer`1"](((arg0.constructor.GenericArguments)["asm0.t2000079"])[0]).init)();
 };
-asm.x6000200 = function (arg0, arg1, arg2) {
-    asm.x6000200_init(arg0,arg1,arg2);
-    return asm.x6000200_(arg0,arg1,arg2);
+asm.x6000201 = function (arg0, arg1, arg2) {
+    asm.x6000201_init(arg0,arg1,arg2);
+    return asm.x6000201_(arg0,arg1,arg2);
 };
-asm.x6000200_ = function _Sort_b__0(arg0, arg1, arg2) {
+asm.x6000201_ = function _Sort_b__0(arg0, arg1, arg2) {
     var t0;
     var t1;
-    t0 = ((arg0.constructor.GenericArguments)["asm0.t2000078"])[0];
+    t0 = ((arg0.constructor.GenericArguments)["asm0.t2000079"])[0];
     t1 = asm0["System.Collections.Generic.IComparer`1"](t0);
     
     /* IL_00: ldarg.0  */
@@ -16827,7 +16827,7 @@ asm.x6000200_ = function _Sort_b__0(arg0, arg1, arg2) {
 };
 
 /*  <>c__DisplayClass23_0`1..ctor() */
-asm.x60001ff = function _ctor(arg0) {
+asm.x6000200 = function _ctor(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -16839,7 +16839,7 @@ asm.x60001ff = function _ctor(arg0) {
 };
 
 /* T ArrayEnumerator.get_Current() */
-asm.x6000202 = function get_Current(arg0) {
+asm.x6000203 = function get_Current(arg0) {
     var loc0;
     
     /* IL_00: nop  */
@@ -16858,7 +16858,7 @@ asm.x6000202 = function get_Current(arg0) {
 };
 
 /* System.Boolean ArrayEnumerator.MoveNext() */
-asm.x6000203 = function MoveNext(arg0) {
+asm.x6000204 = function MoveNext(arg0) {
     var loc0;
     
     /* IL_00: nop  */
@@ -16885,10 +16885,10 @@ asm.x6000203 = function MoveNext(arg0) {
 };
 
 /* System.Object ArrayEnumerator.System.Collections.IEnumerator.get_Current() */
-asm.x6000204 = function System_Collections_IEnumerator_get_Current(arg0) {
+asm.x6000205 = function System_Collections_IEnumerator_get_Current(arg0) {
     var t0;
     var loc0;
-    t0 = ((arg0.constructor.GenericArguments)["asm0.t2000079"])[0];
+    t0 = ((arg0.constructor.GenericArguments)["asm0.t200007a"])[0];
     
     /* IL_00: nop  */
     
@@ -16896,7 +16896,7 @@ asm.x6000204 = function System_Collections_IEnumerator_get_Current(arg0) {
     /* IL_02: call T get_Current() */
     /* IL_07: box T */
     /* IL_0C: stloc.0  */
-    loc0 = CILJS.box(asm0.x6000202(arg0),t0);
+    loc0 = CILJS.box(asm0.x6000203(arg0),t0);
     
     /* IL_0F: ldloc.0  */
     /* IL_10: ret  */
@@ -16904,7 +16904,7 @@ asm.x6000204 = function System_Collections_IEnumerator_get_Current(arg0) {
 };
 
 /* System.Void ArrayEnumerator.Reset() */
-asm.x6000205 = function Reset(arg0) {
+asm.x6000206 = function Reset(arg0) {
     
     /* IL_00: nop  */
     
@@ -16918,7 +16918,7 @@ asm.x6000205 = function Reset(arg0) {
 };
 
 /* System.Void ArrayEnumerator.Dispose() */
-asm.x6000206 = function Dispose(arg0) {
+asm.x6000207 = function Dispose(arg0) {
     
     /* IL_00: nop  */
     
@@ -16927,7 +16927,7 @@ asm.x6000206 = function Dispose(arg0) {
 };
 
 /*  ArrayEnumerator..ctor(Array`1) */
-asm.x6000201 = function _ctor(arg0, arg1) {
+asm.x6000202 = function _ctor(arg0, arg1) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -16957,7 +16957,7 @@ asm.x6000201 = function _ctor(arg0, arg1) {
 };
 
 /*  constructor..ctor() */
-asm.x6000207 = function _ctor(arg0) {
+asm.x6000208 = function _ctor(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -16969,7 +16969,7 @@ asm.x6000207 = function _ctor(arg0) {
 };
 
 /* System.Void <get_CustomAttributes>d__18.System.IDisposable.Dispose() */
-asm.x6000209 = function System_IDisposable_Dispose(arg0) {
+asm.x600020a = function System_IDisposable_Dispose(arg0) {
     var in_block_0;
     var __pos__;
     var loc0;
@@ -17069,7 +17069,7 @@ asm.x6000209 = function System_IDisposable_Dispose(arg0) {
                         /* IL_17: ldarg.0  */
                         /* IL_18: call Void <>m__Finally1() */
                         
-                        asm0.x600020b(arg0);
+                        asm0.x600020c(arg0);
                         
                         
                         /* IL_1D: endfinally  */
@@ -17105,18 +17105,18 @@ asm.x6000209 = function System_IDisposable_Dispose(arg0) {
 };
 
 /* System.Boolean <get_CustomAttributes>d__18.MoveNext() */
-asm.x600020a_init = function (arg0) {
+asm.x600020b_init = function (arg0) {
     (asm0["System.Collections.Generic.IEnumerator`1"](asm0["System.Object"]()).init)();
     (asm0["CilJs.JavaScript.Array"]().init)();
     (asm0["System.Reflection.CustomAttributeData"]().init)();
     (asm0["System.Collections.IEnumerator"]().init)();
-    asm.x600020a = asm.x600020a_;
+    asm.x600020b = asm.x600020b_;
 };
-asm.x600020a = function (arg0) {
-    asm.x600020a_init(arg0);
-    return asm.x600020a_(arg0);
+asm.x600020b = function (arg0) {
+    asm.x600020b_init(arg0);
+    return asm.x600020b_(arg0);
 };
-asm.x600020a_ = function MoveNext(arg0) {
+asm.x600020b_ = function MoveNext(arg0) {
     var t0;
     var t1;
     var t2;
@@ -17246,7 +17246,7 @@ asm.x600020a_ = function MoveNext(arg0) {
                         /* IL_37: callvirt IEnumerator`1 GetEnumerator() */
                         /* IL_3C: stfld IEnumerator`1 <>s__1 */
                         
-                        arg0["System_Reflection_get_CustomAttributes_d__18<>s__1"] = asm0.x60001fd(arg0["<>4__this"].ctor.CustomAttributes);
+                        arg0["System_Reflection_get_CustomAttributes_d__18<>s__1"] = asm0.x60001fe(arg0["<>4__this"].ctor.CustomAttributes);
                         
                         
                         /* IL_41: ldarg.0  */
@@ -17343,7 +17343,7 @@ asm.x600020a_ = function MoveNext(arg0) {
                         /* IL_9B: ldarg.0  */
                         /* IL_9C: call Void <>m__Finally1() */
                         
-                        asm0.x600020b(arg0);
+                        asm0.x600020c(arg0);
                         
                         
                         /* IL_A1: nop  */
@@ -17400,7 +17400,7 @@ asm.x600020a_ = function MoveNext(arg0) {
                             /* IL_AD: ldarg.0  */
                             /* IL_AE: call Void System.IDisposable.Dispose() */
                             
-                            asm0.x6000209(arg0);
+                            asm0.x600020a(arg0);
                             
                             
                             /* IL_B3: nop  */
@@ -17433,7 +17433,7 @@ asm.x600020a_ = function MoveNext(arg0) {
 };
 
 /* System.Void <get_CustomAttributes>d__18.<>m__Finally1() */
-asm.x600020b = function __m__Finally1(arg0) {
+asm.x600020c = function __m__Finally1(arg0) {
     var t0;
     var in_block_0;
     var __pos__;
@@ -17484,7 +17484,7 @@ asm.x600020b = function __m__Finally1(arg0) {
 };
 
 /* System.Reflection.CustomAttributeData <get_CustomAttributes>d__18.System.Collections.Generic.IEnumerator<System.Reflection.CustomAttributeData>.get_Current() */
-asm.x600020c = function System_Collections_Generic_IEnumerator_System_Reflection_CustomAttributeData__get_Current(arg0) {
+asm.x600020d = function System_Collections_Generic_IEnumerator_System_Reflection_CustomAttributeData__get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld CustomAttributeData <>2__current */
@@ -17493,15 +17493,15 @@ asm.x600020c = function System_Collections_Generic_IEnumerator_System_Reflection
 };
 
 /* System.Void <get_CustomAttributes>d__18.System.Collections.IEnumerator.Reset() */
-asm.x600020d_init = function (arg0) {
+asm.x600020e_init = function (arg0) {
     (asm0["System.NotSupportedException"]().init)();
-    asm.x600020d = asm.x600020d_;
+    asm.x600020e = asm.x600020e_;
 };
-asm.x600020d = function (arg0) {
-    asm.x600020d_init(arg0);
-    return asm.x600020d_(arg0);
+asm.x600020e = function (arg0) {
+    asm.x600020e_init(arg0);
+    return asm.x600020e_(arg0);
 };
-asm.x600020d_ = function System_Collections_IEnumerator_Reset(arg0) {
+asm.x600020e_ = function System_Collections_IEnumerator_Reset(arg0) {
     var t0;
     t0 = asm0["System.NotSupportedException"]();
     
@@ -17511,7 +17511,7 @@ asm.x600020d_ = function System_Collections_IEnumerator_Reset(arg0) {
 };
 
 /* System.Object <get_CustomAttributes>d__18.System.Collections.IEnumerator.get_Current() */
-asm.x600020e = function System_Collections_IEnumerator_get_Current(arg0) {
+asm.x600020f = function System_Collections_IEnumerator_get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld CustomAttributeData <>2__current */
@@ -17520,15 +17520,15 @@ asm.x600020e = function System_Collections_IEnumerator_get_Current(arg0) {
 };
 
 /* System.Collections.Generic.IEnumerator`1[System.Reflection.CustomAttributeData] <get_CustomAttributes>d__18.System.Collections.Generic.IEnumerable<System.Reflection.CustomAttributeData>.GetEnumerator() */
-asm.x600020f_init = function (arg0) {
+asm.x6000210_init = function (arg0) {
     (asm0["System.Reflection.TypeInfo+<get_CustomAttributes>d__18"]().init)();
-    asm.x600020f = asm.x600020f_;
+    asm.x6000210 = asm.x6000210_;
 };
-asm.x600020f = function (arg0) {
-    asm.x600020f_init(arg0);
-    return asm.x600020f_(arg0);
+asm.x6000210 = function (arg0) {
+    asm.x6000210_init(arg0);
+    return asm.x6000210_(arg0);
 };
-asm.x600020f_ = function System_Collections_Generic_IEnumerable_System_Reflection_CustomAttributeData__GetEnumerator(arg0) {
+asm.x6000210_ = function System_Collections_Generic_IEnumerable_System_Reflection_CustomAttributeData__GetEnumerator(arg0) {
     var t0;
     var in_block_0;
     var __pos__;
@@ -17593,7 +17593,7 @@ asm.x600020f_ = function System_Collections_Generic_IEnumerable_System_Reflectio
             /* IL_23: newobj Void .ctor(System.Int32) */
             /* IL_28: stloc.0  */
             
-            loc0 = CILJS.newobj(t0,asm0.x6000208,[null, 0]);
+            loc0 = CILJS.newobj(t0,asm0.x6000209,[null, 0]);
             
             
             /* IL_29: ldloc.0  */
@@ -17614,16 +17614,16 @@ asm.x600020f_ = function System_Collections_Generic_IEnumerable_System_Reflectio
 };
 
 /* System.Collections.IEnumerator <get_CustomAttributes>d__18.System.Collections.IEnumerable.GetEnumerator() */
-asm.x6000210 = function System_Collections_IEnumerable_GetEnumerator(arg0) {
+asm.x6000211 = function System_Collections_IEnumerable_GetEnumerator(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call IEnumerator`1 System.Collections.Generic.IEnumerable<System.Reflection.CustomAttributeData>.GetEnumerator() */
     /* IL_06: ret  */
-    return asm0.x600020f(arg0);
+    return asm0.x6000210(arg0);
 };
 
 /*  <get_CustomAttributes>d__18..ctor(Int32) */
-asm.x6000208 = function _ctor(arg0, arg1) {
+asm.x6000209 = function _ctor(arg0, arg1) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -17645,7 +17645,7 @@ asm.x6000208 = function _ctor(arg0, arg1) {
 };
 
 /* System.Void <get_CustomAttributes>d__7.System.IDisposable.Dispose() */
-asm.x6000212 = function System_IDisposable_Dispose(arg0) {
+asm.x6000213 = function System_IDisposable_Dispose(arg0) {
     var in_block_0;
     var __pos__;
     var loc0;
@@ -17745,7 +17745,7 @@ asm.x6000212 = function System_IDisposable_Dispose(arg0) {
                         /* IL_17: ldarg.0  */
                         /* IL_18: call Void <>m__Finally1() */
                         
-                        asm0.x6000214(arg0);
+                        asm0.x6000215(arg0);
                         
                         
                         /* IL_1D: endfinally  */
@@ -17781,18 +17781,18 @@ asm.x6000212 = function System_IDisposable_Dispose(arg0) {
 };
 
 /* System.Boolean <get_CustomAttributes>d__7.MoveNext() */
-asm.x6000213_init = function (arg0) {
+asm.x6000214_init = function (arg0) {
     (asm0["CilJs.JavaScript.Array"]().init)();
     (asm0["System.Collections.Generic.IEnumerator`1"](asm0["System.Object"]()).init)();
     (asm0["System.Reflection.CustomAttributeData"]().init)();
     (asm0["System.Collections.IEnumerator"]().init)();
-    asm.x6000213 = asm.x6000213_;
+    asm.x6000214 = asm.x6000214_;
 };
-asm.x6000213 = function (arg0) {
-    asm.x6000213_init(arg0);
-    return asm.x6000213_(arg0);
+asm.x6000214 = function (arg0) {
+    asm.x6000214_init(arg0);
+    return asm.x6000214_(arg0);
 };
-asm.x6000213_ = function MoveNext(arg0) {
+asm.x6000214_ = function MoveNext(arg0) {
     var t0;
     var t1;
     var t2;
@@ -17932,7 +17932,7 @@ asm.x6000213_ = function MoveNext(arg0) {
                         /* IL_49: callvirt IEnumerator`1 GetEnumerator() */
                         /* IL_4E: stfld IEnumerator`1 <>s__2 */
                         
-                        arg0["System_Reflection_get_CustomAttributes_d__7<>s__2"] = asm0.x60001fd(arg0["System_Reflection_get_CustomAttributes_d__7<attributes>5__1"]);
+                        arg0["System_Reflection_get_CustomAttributes_d__7<>s__2"] = asm0.x60001fe(arg0["System_Reflection_get_CustomAttributes_d__7<attributes>5__1"]);
                         
                         
                         /* IL_53: ldarg.0  */
@@ -18029,7 +18029,7 @@ asm.x6000213_ = function MoveNext(arg0) {
                         /* IL_AD: ldarg.0  */
                         /* IL_AE: call Void <>m__Finally1() */
                         
-                        asm0.x6000214(arg0);
+                        asm0.x6000215(arg0);
                         
                         
                         /* IL_B3: nop  */
@@ -18086,7 +18086,7 @@ asm.x6000213_ = function MoveNext(arg0) {
                             /* IL_BF: ldarg.0  */
                             /* IL_C0: call Void System.IDisposable.Dispose() */
                             
-                            asm0.x6000212(arg0);
+                            asm0.x6000213(arg0);
                             
                             
                             /* IL_C5: nop  */
@@ -18119,7 +18119,7 @@ asm.x6000213_ = function MoveNext(arg0) {
 };
 
 /* System.Void <get_CustomAttributes>d__7.<>m__Finally1() */
-asm.x6000214 = function __m__Finally1(arg0) {
+asm.x6000215 = function __m__Finally1(arg0) {
     var t0;
     var in_block_0;
     var __pos__;
@@ -18170,7 +18170,7 @@ asm.x6000214 = function __m__Finally1(arg0) {
 };
 
 /* System.Reflection.CustomAttributeData <get_CustomAttributes>d__7.System.Collections.Generic.IEnumerator<System.Reflection.CustomAttributeData>.get_Current() */
-asm.x6000215 = function System_Collections_Generic_IEnumerator_System_Reflection_CustomAttributeData__get_Current(arg0) {
+asm.x6000216 = function System_Collections_Generic_IEnumerator_System_Reflection_CustomAttributeData__get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld CustomAttributeData <>2__current */
@@ -18179,15 +18179,15 @@ asm.x6000215 = function System_Collections_Generic_IEnumerator_System_Reflection
 };
 
 /* System.Void <get_CustomAttributes>d__7.System.Collections.IEnumerator.Reset() */
-asm.x6000216_init = function (arg0) {
+asm.x6000217_init = function (arg0) {
     (asm0["System.NotSupportedException"]().init)();
-    asm.x6000216 = asm.x6000216_;
+    asm.x6000217 = asm.x6000217_;
 };
-asm.x6000216 = function (arg0) {
-    asm.x6000216_init(arg0);
-    return asm.x6000216_(arg0);
+asm.x6000217 = function (arg0) {
+    asm.x6000217_init(arg0);
+    return asm.x6000217_(arg0);
 };
-asm.x6000216_ = function System_Collections_IEnumerator_Reset(arg0) {
+asm.x6000217_ = function System_Collections_IEnumerator_Reset(arg0) {
     var t0;
     t0 = asm0["System.NotSupportedException"]();
     
@@ -18197,7 +18197,7 @@ asm.x6000216_ = function System_Collections_IEnumerator_Reset(arg0) {
 };
 
 /* System.Object <get_CustomAttributes>d__7.System.Collections.IEnumerator.get_Current() */
-asm.x6000217 = function System_Collections_IEnumerator_get_Current(arg0) {
+asm.x6000218 = function System_Collections_IEnumerator_get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld CustomAttributeData <>2__current */
@@ -18206,15 +18206,15 @@ asm.x6000217 = function System_Collections_IEnumerator_get_Current(arg0) {
 };
 
 /* System.Collections.Generic.IEnumerator`1[System.Reflection.CustomAttributeData] <get_CustomAttributes>d__7.System.Collections.Generic.IEnumerable<System.Reflection.CustomAttributeData>.GetEnumerator() */
-asm.x6000218_init = function (arg0) {
+asm.x6000219_init = function (arg0) {
     (asm0["System.Reflection.MethodInfo+<get_CustomAttributes>d__7"]().init)();
-    asm.x6000218 = asm.x6000218_;
+    asm.x6000219 = asm.x6000219_;
 };
-asm.x6000218 = function (arg0) {
-    asm.x6000218_init(arg0);
-    return asm.x6000218_(arg0);
+asm.x6000219 = function (arg0) {
+    asm.x6000219_init(arg0);
+    return asm.x6000219_(arg0);
 };
-asm.x6000218_ = function System_Collections_Generic_IEnumerable_System_Reflection_CustomAttributeData__GetEnumerator(arg0) {
+asm.x6000219_ = function System_Collections_Generic_IEnumerable_System_Reflection_CustomAttributeData__GetEnumerator(arg0) {
     var t0;
     var in_block_0;
     var __pos__;
@@ -18279,7 +18279,7 @@ asm.x6000218_ = function System_Collections_Generic_IEnumerable_System_Reflectio
             /* IL_23: newobj Void .ctor(System.Int32) */
             /* IL_28: stloc.0  */
             
-            loc0 = CILJS.newobj(t0,asm0.x6000211,[null, 0]);
+            loc0 = CILJS.newobj(t0,asm0.x6000212,[null, 0]);
             
             
             /* IL_29: ldloc.0  */
@@ -18300,16 +18300,16 @@ asm.x6000218_ = function System_Collections_Generic_IEnumerable_System_Reflectio
 };
 
 /* System.Collections.IEnumerator <get_CustomAttributes>d__7.System.Collections.IEnumerable.GetEnumerator() */
-asm.x6000219 = function System_Collections_IEnumerable_GetEnumerator(arg0) {
+asm.x600021a = function System_Collections_IEnumerable_GetEnumerator(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call IEnumerator`1 System.Collections.Generic.IEnumerable<System.Reflection.CustomAttributeData>.GetEnumerator() */
     /* IL_06: ret  */
-    return asm0.x6000218(arg0);
+    return asm0.x6000219(arg0);
 };
 
 /*  <get_CustomAttributes>d__7..ctor(Int32) */
-asm.x6000211 = function _ctor(arg0, arg1) {
+asm.x6000212 = function _ctor(arg0, arg1) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -18331,7 +18331,7 @@ asm.x6000211 = function _ctor(arg0, arg1) {
 };
 
 /*  jsAsm..ctor() */
-asm.x600021a = function _ctor(arg0) {
+asm.x600021b = function _ctor(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -18343,14 +18343,14 @@ asm.x600021a = function _ctor(arg0) {
 };
 
 /* System.Void <AsEnumerable>d__8.System.IDisposable.Dispose() */
-asm.x600021c = function System_IDisposable_Dispose(arg0) {
+asm.x600021d = function System_IDisposable_Dispose(arg0) {
     
     /* IL_00: ret  */
     return ;
 };
 
 /* System.Boolean <AsEnumerable>d__8.MoveNext() */
-asm.x600021d = function MoveNext(arg0) {
+asm.x600021e = function MoveNext(arg0) {
     var in_block_0;
     var __pos__;
     var loc0;
@@ -18568,7 +18568,7 @@ asm.x600021d = function MoveNext(arg0) {
 };
 
 /* System.Object <AsEnumerable>d__8.System.Collections.Generic.IEnumerator<System.Object>.get_Current() */
-asm.x600021e = function System_Collections_Generic_IEnumerator_System_Object__get_Current(arg0) {
+asm.x600021f = function System_Collections_Generic_IEnumerator_System_Object__get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld Object <>2__current */
@@ -18577,15 +18577,15 @@ asm.x600021e = function System_Collections_Generic_IEnumerator_System_Object__ge
 };
 
 /* System.Void <AsEnumerable>d__8.System.Collections.IEnumerator.Reset() */
-asm.x600021f_init = function (arg0) {
+asm.x6000220_init = function (arg0) {
     (asm0["System.NotSupportedException"]().init)();
-    asm.x600021f = asm.x600021f_;
+    asm.x6000220 = asm.x6000220_;
 };
-asm.x600021f = function (arg0) {
-    asm.x600021f_init(arg0);
-    return asm.x600021f_(arg0);
+asm.x6000220 = function (arg0) {
+    asm.x6000220_init(arg0);
+    return asm.x6000220_(arg0);
 };
-asm.x600021f_ = function System_Collections_IEnumerator_Reset(arg0) {
+asm.x6000220_ = function System_Collections_IEnumerator_Reset(arg0) {
     var t0;
     t0 = asm0["System.NotSupportedException"]();
     
@@ -18595,7 +18595,7 @@ asm.x600021f_ = function System_Collections_IEnumerator_Reset(arg0) {
 };
 
 /* System.Object <AsEnumerable>d__8.System.Collections.IEnumerator.get_Current() */
-asm.x6000220 = function System_Collections_IEnumerator_get_Current(arg0) {
+asm.x6000221 = function System_Collections_IEnumerator_get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld Object <>2__current */
@@ -18604,15 +18604,15 @@ asm.x6000220 = function System_Collections_IEnumerator_get_Current(arg0) {
 };
 
 /* System.Collections.Generic.IEnumerator`1[System.Object] <AsEnumerable>d__8.System.Collections.Generic.IEnumerable<System.Object>.GetEnumerator() */
-asm.x6000221_init = function (arg0) {
+asm.x6000222_init = function (arg0) {
     (asm0["CilJs.JavaScript.Array+<AsEnumerable>d__8"]().init)();
-    asm.x6000221 = asm.x6000221_;
+    asm.x6000222 = asm.x6000222_;
 };
-asm.x6000221 = function (arg0) {
-    asm.x6000221_init(arg0);
-    return asm.x6000221_(arg0);
+asm.x6000222 = function (arg0) {
+    asm.x6000222_init(arg0);
+    return asm.x6000222_(arg0);
 };
-asm.x6000221_ = function System_Collections_Generic_IEnumerable_System_Object__GetEnumerator(arg0) {
+asm.x6000222_ = function System_Collections_Generic_IEnumerable_System_Object__GetEnumerator(arg0) {
     var t0;
     var in_block_0;
     var __pos__;
@@ -18677,7 +18677,7 @@ asm.x6000221_ = function System_Collections_Generic_IEnumerable_System_Object__G
             /* IL_23: newobj Void .ctor(System.Int32) */
             /* IL_28: stloc.0  */
             
-            loc0 = CILJS.newobj(t0,asm0.x600021b,[null, 0]);
+            loc0 = CILJS.newobj(t0,asm0.x600021c,[null, 0]);
             
             
             /* IL_29: ldloc.0  */
@@ -18698,16 +18698,16 @@ asm.x6000221_ = function System_Collections_Generic_IEnumerable_System_Object__G
 };
 
 /* System.Collections.IEnumerator <AsEnumerable>d__8.System.Collections.IEnumerable.GetEnumerator() */
-asm.x6000222 = function System_Collections_IEnumerable_GetEnumerator(arg0) {
+asm.x6000223 = function System_Collections_IEnumerable_GetEnumerator(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call IEnumerator`1 System.Collections.Generic.IEnumerable<System.Object>.GetEnumerator() */
     /* IL_06: ret  */
-    return asm0.x6000221(arg0);
+    return asm0.x6000222(arg0);
 };
 
 /*  <AsEnumerable>d__8..ctor(Int32) */
-asm.x600021b = function _ctor(arg0, arg1) {
+asm.x600021c = function _ctor(arg0, arg1) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -18729,14 +18729,14 @@ asm.x600021b = function _ctor(arg0, arg1) {
 };
 
 /* System.Void <GetEnumerator>d__7.System.IDisposable.Dispose() */
-asm.x6000224 = function System_IDisposable_Dispose(arg0) {
+asm.x6000225 = function System_IDisposable_Dispose(arg0) {
     
     /* IL_00: ret  */
     return ;
 };
 
 /* System.Boolean <GetEnumerator>d__7.MoveNext() */
-asm.x6000225 = function MoveNext(arg0) {
+asm.x6000226 = function MoveNext(arg0) {
     var in_block_0;
     var __pos__;
     var loc0;
@@ -18954,7 +18954,7 @@ asm.x6000225 = function MoveNext(arg0) {
 };
 
 /* System.Object <GetEnumerator>d__7.System.Collections.Generic.IEnumerator<System.Object>.get_Current() */
-asm.x6000226 = function System_Collections_Generic_IEnumerator_System_Object__get_Current(arg0) {
+asm.x6000227 = function System_Collections_Generic_IEnumerator_System_Object__get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld Object <>2__current */
@@ -18963,15 +18963,15 @@ asm.x6000226 = function System_Collections_Generic_IEnumerator_System_Object__ge
 };
 
 /* System.Void <GetEnumerator>d__7.System.Collections.IEnumerator.Reset() */
-asm.x6000227_init = function (arg0) {
+asm.x6000228_init = function (arg0) {
     (asm0["System.NotSupportedException"]().init)();
-    asm.x6000227 = asm.x6000227_;
+    asm.x6000228 = asm.x6000228_;
 };
-asm.x6000227 = function (arg0) {
-    asm.x6000227_init(arg0);
-    return asm.x6000227_(arg0);
+asm.x6000228 = function (arg0) {
+    asm.x6000228_init(arg0);
+    return asm.x6000228_(arg0);
 };
-asm.x6000227_ = function System_Collections_IEnumerator_Reset(arg0) {
+asm.x6000228_ = function System_Collections_IEnumerator_Reset(arg0) {
     var t0;
     t0 = asm0["System.NotSupportedException"]();
     
@@ -18981,7 +18981,7 @@ asm.x6000227_ = function System_Collections_IEnumerator_Reset(arg0) {
 };
 
 /* System.Object <GetEnumerator>d__7.System.Collections.IEnumerator.get_Current() */
-asm.x6000228 = function System_Collections_IEnumerator_get_Current(arg0) {
+asm.x6000229 = function System_Collections_IEnumerator_get_Current(arg0) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: ldfld Object <>2__current */
@@ -18990,7 +18990,7 @@ asm.x6000228 = function System_Collections_IEnumerator_get_Current(arg0) {
 };
 
 /*  <GetEnumerator>d__7..ctor(Int32) */
-asm.x6000223 = function _ctor(arg0, arg1) {
+asm.x6000224 = function _ctor(arg0, arg1) {
     
     /* IL_00: ldarg.0  */
     /* IL_01: call Void .ctor() */
@@ -21866,8 +21866,8 @@ asm["CilJs.Runtime.InteropServices.Marshal"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"CilJs.Runtime.InteropServices.Marshal",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000072",null);
-        type.TypeMetadataName = "asm0.t2000072";
+        CILJS.initType(type,asm,"CilJs.Runtime.InteropServices.Marshal",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000073",null);
+        type.TypeMetadataName = "asm0.t2000073";
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -21884,8 +21884,8 @@ asm["CilJs.JavaScript.Number"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"CilJs.JavaScript.Number",true,false,false,false,false,[],[],asm0["System.ValueType"](),CILJS.isInstValueType(type),Array,"asm0.t2000073",new (asm0["CilJs.JavaScript.Number"]())());
-        type.TypeMetadataName = "asm0.t2000073";
+        CILJS.initType(type,asm,"CilJs.JavaScript.Number",true,false,false,false,false,[],[],asm0["System.ValueType"](),CILJS.isInstValueType(type),Array,"asm0.t2000074",new (asm0["CilJs.JavaScript.Number"]())());
+        type.TypeMetadataName = "asm0.t2000074";
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x600011b");
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -21902,8 +21902,8 @@ asm["CilJs.JavaScript.Boolean"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"CilJs.JavaScript.Boolean",true,false,false,false,false,[],[],asm0["System.ValueType"](),CILJS.isInstValueType(type),Array,"asm0.t2000074",new (asm0["CilJs.JavaScript.Boolean"]())());
-        type.TypeMetadataName = "asm0.t2000074";
+        CILJS.initType(type,asm,"CilJs.JavaScript.Boolean",true,false,false,false,false,[],[],asm0["System.ValueType"](),CILJS.isInstValueType(type),Array,"asm0.t2000075",new (asm0["CilJs.JavaScript.Boolean"]())());
+        type.TypeMetadataName = "asm0.t2000075";
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x600011b");
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -21920,8 +21920,8 @@ asm["CilJs.JavaScript.Object"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"CilJs.JavaScript.Object",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000075",null);
-        type.TypeMetadataName = "asm0.t2000075";
+        CILJS.initType(type,asm,"CilJs.JavaScript.Object",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000076",null);
+        type.TypeMetadataName = "asm0.t2000076";
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -21938,9 +21938,9 @@ asm["CilJs.JavaScript.String"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"CilJs.JavaScript.String",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000076",null);
+        CILJS.initType(type,asm,"CilJs.JavaScript.String",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000077",null);
         type.Emtpy = null;
-        type.TypeMetadataName = "asm0.t2000076";
+        type.TypeMetadataName = "asm0.t2000077";
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -21966,13 +21966,13 @@ asm["CilJs.JavaScript.Array"] = CILJS.declareType(
                     ]
                 ]
             ],[
-                [asm0, "x60001fa", "get_Length", []],
-                [asm0, "x60001fb", "get_Item", []],
-                [asm0, "x60001fc", "set_Item", []],
-                [asm0, "x60001fd", "GetEnumerator"],
-                [asm0, "x60001fe", "AsEnumerable"]
-            ],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000077",null);
-        type.TypeMetadataName = "asm0.t2000077";
+                [asm0, "x60001fb", "get_Length", []],
+                [asm0, "x60001fc", "get_Item", []],
+                [asm0, "x60001fd", "set_Item", []],
+                [asm0, "x60001fe", "GetEnumerator"],
+                [asm0, "x60001ff", "AsEnumerable"]
+            ],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000078",null);
+        type.TypeMetadataName = "asm0.t2000078";
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -21989,9 +21989,9 @@ asm["System.Array+<>c__DisplayClass23_0`1"] = CILJS.declareType(
     },
     function (type, T) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"System.Array+<>c__DisplayClass23_0`1",false,false,false,true,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000078",null);
-        (type.GenericArguments)["asm0.t2000078"] = [T];
-        type.TypeMetadataName = ("asm0.t2000078<" + (T.TypeMetadataName + ">"));
+        CILJS.initType(type,asm,"System.Array+<>c__DisplayClass23_0`1",false,false,false,true,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000079",null);
+        (type.GenericArguments)["asm0.t2000079"] = [T];
+        type.TypeMetadataName = ("asm0.t2000079<" + (T.TypeMetadataName + ">"));
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22010,18 +22010,18 @@ asm["System.Array`1+ArrayEnumerator"] = CILJS.declareType(
     function (type, T) {
         type.init = CILJS.nop;
         CILJS.initType(type,asm,"System.Array`1+ArrayEnumerator",false,false,false,true,false,[],[
-                [asm0, "x6000202", "get_Current"],
-                [asm0, "x6000203", "MoveNext"],
-                [asm0, "x6000205", "Reset"],
-                [asm0, "x6000206", "Dispose"]
-            ],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000079",null);
-        (type.GenericArguments)["asm0.t2000079"] = [T];
-        type.TypeMetadataName = ("asm0.t2000079<" + (T.TypeMetadataName + ">"));
-        CILJS.declareVirtual(type,"asm0.x6000202",asm0,"x6000202");
+                [asm0, "x6000203", "get_Current"],
+                [asm0, "x6000204", "MoveNext"],
+                [asm0, "x6000206", "Reset"],
+                [asm0, "x6000207", "Dispose"]
+            ],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007a",null);
+        (type.GenericArguments)["asm0.t200007a"] = [T];
+        type.TypeMetadataName = ("asm0.t200007a<" + (T.TypeMetadataName + ">"));
         CILJS.declareVirtual(type,"asm0.x6000203",asm0,"x6000203");
         CILJS.declareVirtual(type,"asm0.x6000204",asm0,"x6000204");
         CILJS.declareVirtual(type,"asm0.x6000205",asm0,"x6000205");
         CILJS.declareVirtual(type,"asm0.x6000206",asm0,"x6000206");
+        CILJS.declareVirtual(type,"asm0.x6000207",asm0,"x6000207");
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22029,21 +22029,21 @@ asm["System.Array`1+ArrayEnumerator"] = CILJS.declareType(
             type,
             [asm0["System.Collections.Generic.IEnumerator`1"](T), T],
             [
-                ["x600018f", asm0, "x6000202"]
+                ["x600018f", asm0, "x6000203"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerator"]()],
             [
-                ["x6000183", asm0, "x6000204"],
-                ["x6000184", asm0, "x6000203"],
-                ["x6000185", asm0, "x6000205"]
+                ["x6000183", asm0, "x6000205"],
+                ["x6000184", asm0, "x6000204"],
+                ["x6000185", asm0, "x6000206"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.IDisposable"]()],
             [
-                ["x60000df", asm0, "x6000206"]
+                ["x60000df", asm0, "x6000207"]
             ]);
     },
     function (T) {
@@ -22061,8 +22061,8 @@ asm["System.Reflection.TypeInfo+constructor"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"System.Reflection.TypeInfo+constructor",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007a",null);
-        type.TypeMetadataName = "asm0.t200007a";
+        CILJS.initType(type,asm,"System.Reflection.TypeInfo+constructor",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007b",null);
+        type.TypeMetadataName = "asm0.t200007b";
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22093,15 +22093,15 @@ asm["System.Reflection.TypeInfo+<get_CustomAttributes>d__18"] = CILJS.declareTyp
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"System.Reflection.TypeInfo+<get_CustomAttributes>d__18",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007b",null);
-        type.TypeMetadataName = "asm0.t200007b";
-        CILJS.declareVirtual(type,"asm0.x6000209",asm0,"x6000209");
+        CILJS.initType(type,asm,"System.Reflection.TypeInfo+<get_CustomAttributes>d__18",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007c",null);
+        type.TypeMetadataName = "asm0.t200007c";
         CILJS.declareVirtual(type,"asm0.x600020a",asm0,"x600020a");
-        CILJS.declareVirtual(type,"asm0.x600020c",asm0,"x600020c");
+        CILJS.declareVirtual(type,"asm0.x600020b",asm0,"x600020b");
         CILJS.declareVirtual(type,"asm0.x600020d",asm0,"x600020d");
         CILJS.declareVirtual(type,"asm0.x600020e",asm0,"x600020e");
         CILJS.declareVirtual(type,"asm0.x600020f",asm0,"x600020f");
         CILJS.declareVirtual(type,"asm0.x6000210",asm0,"x6000210");
+        CILJS.declareVirtual(type,"asm0.x6000211",asm0,"x6000211");
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22109,33 +22109,33 @@ asm["System.Reflection.TypeInfo+<get_CustomAttributes>d__18"] = CILJS.declareTyp
             type,
             [asm0["System.Collections.Generic.IEnumerable`1"](asm0["System.Reflection.CustomAttributeData"]()), asm0["System.Reflection.CustomAttributeData"]()],
             [
-                ["x6000186", asm0, "x600020f"]
+                ["x6000186", asm0, "x6000210"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerable"]()],
             [
-                ["x600017f", asm0, "x6000210"]
+                ["x600017f", asm0, "x6000211"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.Generic.IEnumerator`1"](asm0["System.Reflection.CustomAttributeData"]()), asm0["System.Reflection.CustomAttributeData"]()],
             [
-                ["x600018f", asm0, "x600020c"]
+                ["x600018f", asm0, "x600020d"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerator"]()],
             [
-                ["x6000183", asm0, "x600020e"],
-                ["x6000184", asm0, "x600020a"],
-                ["x6000185", asm0, "x600020d"]
+                ["x6000183", asm0, "x600020f"],
+                ["x6000184", asm0, "x600020b"],
+                ["x6000185", asm0, "x600020e"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.IDisposable"]()],
             [
-                ["x60000df", asm0, "x6000209"]
+                ["x60000df", asm0, "x600020a"]
             ]);
     },
     function () {
@@ -22156,15 +22156,15 @@ asm["System.Reflection.MethodInfo+<get_CustomAttributes>d__7"] = CILJS.declareTy
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"System.Reflection.MethodInfo+<get_CustomAttributes>d__7",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007c",null);
-        type.TypeMetadataName = "asm0.t200007c";
-        CILJS.declareVirtual(type,"asm0.x6000212",asm0,"x6000212");
+        CILJS.initType(type,asm,"System.Reflection.MethodInfo+<get_CustomAttributes>d__7",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007d",null);
+        type.TypeMetadataName = "asm0.t200007d";
         CILJS.declareVirtual(type,"asm0.x6000213",asm0,"x6000213");
-        CILJS.declareVirtual(type,"asm0.x6000215",asm0,"x6000215");
+        CILJS.declareVirtual(type,"asm0.x6000214",asm0,"x6000214");
         CILJS.declareVirtual(type,"asm0.x6000216",asm0,"x6000216");
         CILJS.declareVirtual(type,"asm0.x6000217",asm0,"x6000217");
         CILJS.declareVirtual(type,"asm0.x6000218",asm0,"x6000218");
         CILJS.declareVirtual(type,"asm0.x6000219",asm0,"x6000219");
+        CILJS.declareVirtual(type,"asm0.x600021a",asm0,"x600021a");
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22172,33 +22172,33 @@ asm["System.Reflection.MethodInfo+<get_CustomAttributes>d__7"] = CILJS.declareTy
             type,
             [asm0["System.Collections.Generic.IEnumerable`1"](asm0["System.Reflection.CustomAttributeData"]()), asm0["System.Reflection.CustomAttributeData"]()],
             [
-                ["x6000186", asm0, "x6000218"]
+                ["x6000186", asm0, "x6000219"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerable"]()],
             [
-                ["x600017f", asm0, "x6000219"]
+                ["x600017f", asm0, "x600021a"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.Generic.IEnumerator`1"](asm0["System.Reflection.CustomAttributeData"]()), asm0["System.Reflection.CustomAttributeData"]()],
             [
-                ["x600018f", asm0, "x6000215"]
+                ["x600018f", asm0, "x6000216"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerator"]()],
             [
-                ["x6000183", asm0, "x6000217"],
-                ["x6000184", asm0, "x6000213"],
-                ["x6000185", asm0, "x6000216"]
+                ["x6000183", asm0, "x6000218"],
+                ["x6000184", asm0, "x6000214"],
+                ["x6000185", asm0, "x6000217"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.IDisposable"]()],
             [
-                ["x60000df", asm0, "x6000212"]
+                ["x60000df", asm0, "x6000213"]
             ]);
     },
     function () {
@@ -22220,8 +22220,8 @@ asm["System.Reflection.Assembly+jsAsm"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"System.Reflection.Assembly+jsAsm",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007d",null);
-        type.TypeMetadataName = "asm0.t200007d";
+        CILJS.initType(type,asm,"System.Reflection.Assembly+jsAsm",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007e",null);
+        type.TypeMetadataName = "asm0.t200007e";
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22240,15 +22240,15 @@ asm["CilJs.JavaScript.Array+<AsEnumerable>d__8"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"CilJs.JavaScript.Array+<AsEnumerable>d__8",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007e",null);
-        type.TypeMetadataName = "asm0.t200007e";
-        CILJS.declareVirtual(type,"asm0.x600021c",asm0,"x600021c");
+        CILJS.initType(type,asm,"CilJs.JavaScript.Array+<AsEnumerable>d__8",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007f",null);
+        type.TypeMetadataName = "asm0.t200007f";
         CILJS.declareVirtual(type,"asm0.x600021d",asm0,"x600021d");
         CILJS.declareVirtual(type,"asm0.x600021e",asm0,"x600021e");
         CILJS.declareVirtual(type,"asm0.x600021f",asm0,"x600021f");
         CILJS.declareVirtual(type,"asm0.x6000220",asm0,"x6000220");
         CILJS.declareVirtual(type,"asm0.x6000221",asm0,"x6000221");
         CILJS.declareVirtual(type,"asm0.x6000222",asm0,"x6000222");
+        CILJS.declareVirtual(type,"asm0.x6000223",asm0,"x6000223");
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22256,33 +22256,33 @@ asm["CilJs.JavaScript.Array+<AsEnumerable>d__8"] = CILJS.declareType(
             type,
             [asm0["System.Collections.Generic.IEnumerable`1"](asm0["System.Object"]()), asm0["System.Object"]()],
             [
-                ["x6000186", asm0, "x6000221"]
+                ["x6000186", asm0, "x6000222"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerable"]()],
             [
-                ["x600017f", asm0, "x6000222"]
+                ["x600017f", asm0, "x6000223"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.Generic.IEnumerator`1"](asm0["System.Object"]()), asm0["System.Object"]()],
             [
-                ["x600018f", asm0, "x600021e"]
+                ["x600018f", asm0, "x600021f"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerator"]()],
             [
-                ["x6000183", asm0, "x6000220"],
-                ["x6000184", asm0, "x600021d"],
-                ["x6000185", asm0, "x600021f"]
+                ["x6000183", asm0, "x6000221"],
+                ["x6000184", asm0, "x600021e"],
+                ["x6000185", asm0, "x6000220"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.IDisposable"]()],
             [
-                ["x60000df", asm0, "x600021c"]
+                ["x60000df", asm0, "x600021d"]
             ]);
     },
     function () {
@@ -22303,13 +22303,13 @@ asm["CilJs.JavaScript.Array+<GetEnumerator>d__7"] = CILJS.declareType(
     },
     function (type) {
         type.init = CILJS.nop;
-        CILJS.initType(type,asm,"CilJs.JavaScript.Array+<GetEnumerator>d__7",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t200007f",null);
-        type.TypeMetadataName = "asm0.t200007f";
-        CILJS.declareVirtual(type,"asm0.x6000224",asm0,"x6000224");
+        CILJS.initType(type,asm,"CilJs.JavaScript.Array+<GetEnumerator>d__7",false,false,false,false,false,[],[],asm0["System.Object"](),CILJS.isInstDefault(type),Array,"asm0.t2000080",null);
+        type.TypeMetadataName = "asm0.t2000080";
         CILJS.declareVirtual(type,"asm0.x6000225",asm0,"x6000225");
         CILJS.declareVirtual(type,"asm0.x6000226",asm0,"x6000226");
         CILJS.declareVirtual(type,"asm0.x6000227",asm0,"x6000227");
         CILJS.declareVirtual(type,"asm0.x6000228",asm0,"x6000228");
+        CILJS.declareVirtual(type,"asm0.x6000229",asm0,"x6000229");
         CILJS.declareVirtual(type,"asm0.x600009d",asm0,"x600009d");
         CILJS.declareVirtual(type,"asm0.x60000a0",asm0,"x60000a0");
         CILJS.declareVirtual(type,"asm0.x60000a1",asm0,"x60000a1");
@@ -22317,21 +22317,21 @@ asm["CilJs.JavaScript.Array+<GetEnumerator>d__7"] = CILJS.declareType(
             type,
             [asm0["System.Collections.Generic.IEnumerator`1"](asm0["System.Object"]()), asm0["System.Object"]()],
             [
-                ["x600018f", asm0, "x6000226"]
+                ["x600018f", asm0, "x6000227"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.Collections.IEnumerator"]()],
             [
-                ["x6000183", asm0, "x6000228"],
-                ["x6000184", asm0, "x6000225"],
-                ["x6000185", asm0, "x6000227"]
+                ["x6000183", asm0, "x6000229"],
+                ["x6000184", asm0, "x6000226"],
+                ["x6000185", asm0, "x6000228"]
             ]);
         CILJS.implementInterface(
             type,
             [asm0["System.IDisposable"]()],
             [
-                ["x60000df", asm0, "x6000224"]
+                ["x60000df", asm0, "x6000225"]
             ]);
     },
     function () {
@@ -22345,5 +22345,8 @@ asm["CilJs.JavaScript.Array+<GetEnumerator>d__7"] = CILJS.declareType(
         };
     });
 CILJS.declareAssembly("mscorlib",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm0;
 //# sourceMappingURL=corlib.ciljs.js.map

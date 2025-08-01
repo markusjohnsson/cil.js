@@ -814,5 +814,8 @@ asm.Program = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000004;
 CILJS.declareAssembly("Reflection.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=Reflection.cs.ciljs.exe.js.map

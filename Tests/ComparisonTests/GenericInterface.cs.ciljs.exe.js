@@ -378,5 +378,8 @@ asm.Program = CILJS.declareType(
     });
 asm.entryPoint = asm.x600000c;
 CILJS.declareAssembly("GenericInterface.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=GenericInterface.cs.ciljs.exe.js.map

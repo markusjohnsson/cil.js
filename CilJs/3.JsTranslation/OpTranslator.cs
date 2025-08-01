@@ -2,6 +2,7 @@ using CilJs.Ast;
 using CilJs.JSAst;
 using CilJs.JsTranslation.OpTranslators;
 using CilJs.Loading.Model;
+using CilJs.Wasm;
 using Managed.Reflection;
 using System;
 using System.Collections.Generic;
@@ -466,8 +467,20 @@ namespace CilJs.JsTranslation
 
                         var args = ProcessList(node.Arguments, inlineArgs).ToList();
 
-                        var replacement = CilMethod.GetReplacement(mi);
+                        if (WasmTranslator.ShouldTranslate(mi as MethodInfo))
+                        {
+                            return new JSCallExpression
+                            {
+                                Function = JSFactory.Identifier("CILJS", "callWasm"),
+                                Arguments = new List<JSExpression>
+                                {
+                                    GetAssemblyIdentifier(mi.DeclaringType),
+                                    JSFactory.Literal(GetMethodIdentifier(mi))
+                                }.Concat(args).ToList()
+                            };
+                        }
 
+                        var replacement = CilMethod.GetReplacement(mi);
                         if (replacement != null && replacement.Kind == ReplacementKind.Raw)
                         {
                             return new JSTemplatedRawExpression

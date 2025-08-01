@@ -487,5 +487,8 @@ asm["Program+<>c"] = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000002;
 CILJS.declareAssembly("LeaveBug.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=LeaveBug.cs.ciljs.exe.js.map

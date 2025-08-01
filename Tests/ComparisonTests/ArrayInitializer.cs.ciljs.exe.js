@@ -417,5 +417,8 @@ asm["<PrivateImplementationDetails>+__StaticArrayInitTypeSize=72"] = CILJS.decla
     });
 asm.entryPoint = asm.x6000005;
 CILJS.declareAssembly("ArrayInitializer.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=ArrayInitializer.cs.ciljs.exe.js.map

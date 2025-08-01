@@ -77,5 +77,8 @@ asm.Program = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000002;
 CILJS.declareAssembly("GenericValueTypeArgAsThis.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=GenericValueTypeArgAsThis.cs.ciljs.exe.js.map

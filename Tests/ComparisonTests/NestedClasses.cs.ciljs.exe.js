@@ -376,5 +376,8 @@ asm["C+D+E"] = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000003;
 CILJS.declareAssembly("NestedClasses.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=NestedClasses.cs.ciljs.exe.js.map

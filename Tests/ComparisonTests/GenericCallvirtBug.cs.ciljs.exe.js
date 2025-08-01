@@ -188,5 +188,8 @@ asm["A`1+B"] = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000003;
 CILJS.declareAssembly("GenericCallvirtBug.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=GenericCallvirtBug.cs.ciljs.exe.js.map

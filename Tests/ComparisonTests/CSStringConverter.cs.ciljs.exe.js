@@ -541,5 +541,8 @@ asm.CSStringConverter = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000001;
 CILJS.declareAssembly("CSStringConverter.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=CSStringConverter.cs.ciljs.exe.js.map

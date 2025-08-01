@@ -1023,5 +1023,8 @@ asm.Program = CILJS.declareType(
     });
 asm.entryPoint = asm.x600000c;
 CILJS.declareAssembly("Sort.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=Sort.cs.ciljs.exe.js.map

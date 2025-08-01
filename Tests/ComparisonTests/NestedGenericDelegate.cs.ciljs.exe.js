@@ -244,5 +244,8 @@ asm["A`1+D`1"] = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000005;
 CILJS.declareAssembly("NestedGenericDelegate.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=NestedGenericDelegate.cs.ciljs.exe.js.map

@@ -1597,5 +1597,8 @@ asm["<PrivateImplementationDetails>+__StaticArrayInitTypeSize=16"] = CILJS.decla
     });
 asm.entryPoint = asm.x6000001;
 CILJS.declareAssembly("Loops.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=Loops.cs.ciljs.exe.js.map

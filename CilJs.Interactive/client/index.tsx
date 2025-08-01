@@ -6,7 +6,7 @@ import { samples } from './samples';
 
 (window as any).CILJS = CILJS;
 let corlibLoaded = false;
-let corlibname = './public/corlib.js';
+let corlibname = './public/corlib.js?url';
 
 type CompileSettings = {
     flatExpressions: boolean;
@@ -38,6 +38,8 @@ export function TranspileView() {
 
     async function handleTranspile() {
 
+        asmRef.current = null; // Reset the assembly reference
+
         const response = await fetch('/transpile', {
             method: 'POST',
             headers: {
@@ -56,16 +58,28 @@ export function TranspileView() {
         setDisplayConsole(!data.result && data.errors?.length > 0);
     }
 
+    const asmRef = React.useRef<CILJS.CilJsAssembly | null>(null);
+
     async function runOutput() {
-        if (!corlibLoaded) {
-            corlibLoaded = true;
-            // Load the corlib.js module dynamically
-            // This is necessary to ensure that the CILJS runtime is available
-            // when we run the transpiled JavaScript code.
-            await import(corlibname);
+        if (!transpiledCode) {
+            console.error('No transpiled code to run.');
+            return;
         }
-        const dataUrl = URL.createObjectURL(new Blob([transpiledCode], { type: 'application/javascript' }));
-        const asm = (await import(dataUrl)).default;
+        if (!asmRef.current) {
+            
+            if (!corlibLoaded) {
+                corlibLoaded = true;
+                // Load the corlib.js module dynamically
+                // This is necessary to ensure that the CILJS runtime is available
+                // when we run the transpiled JavaScript code.
+                await import(/* @vite-ignore */ corlibname);
+            }
+            const dataUrl = URL.createObjectURL(new Blob([transpiledCode], { type: 'application/javascript' }));
+            const asm = (await import(/* @vite-ignore */ dataUrl)).default as CILJS.CilJsAssembly;
+            asmRef.current = asm;
+        }
+        
+        const asm = asmRef.current;
         if (asm.entryPoint && typeof asm.entryPoint === 'function') {
             // Call the entry point of the transpiled program
             asm.entryPoint();

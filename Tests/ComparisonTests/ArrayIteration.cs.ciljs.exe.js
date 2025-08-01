@@ -266,5 +266,8 @@ asm.Program = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000001;
 CILJS.declareAssembly("ArrayIteration.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=ArrayIteration.cs.ciljs.exe.js.map

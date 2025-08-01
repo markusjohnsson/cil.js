@@ -716,5 +716,8 @@ asm.Program = CILJS.declareType(
     });
 asm.entryPoint = asm.x600000b;
 CILJS.declareAssembly("CustomMethodAttributes.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=CustomMethodAttributes.cs.ciljs.exe.js.map

@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Text;
 using CilJs.Ast;
 using CilJs.JSAst;
 using CilJs.Loading.Model;
+using CilJs.Wasm;
 using Managed.Reflection;
 
 namespace CilJs.JsTranslation
@@ -13,11 +16,13 @@ namespace CilJs.JsTranslation
     {
         private readonly TypeTranslator typeTranslator;
         private readonly MethodTranslator methodTranslator;
+        private readonly WasmTranslator wasmTranslator;
 
         public AssemblyTranslator(Context context, SourceMapBuilder sourceMapBuilder) : base(context, sourceMapBuilder)
         {
             typeTranslator = new TypeTranslator(context, sourceMapBuilder);
             methodTranslator = new MethodTranslator(context, sourceMapBuilder);
+            wasmTranslator = new WasmTranslator(context, sourceMapBuilder);
         }
 
         public IEnumerable<JSStatement> Translate(List<CilAssembly> world, CilAssembly asm)
@@ -83,6 +88,8 @@ namespace CilJs.JsTranslation
             foreach (var s in GetBody(world, asm).Select(JSFactory.Statement))
                 yield return s;
 
+            foreach (var s in TranslateToWasm(asm))
+                yield return s;
 
             if (context.Settings.TargetModuleMode == TargetModuleMode.CommonJS)
             {
@@ -106,6 +113,32 @@ namespace CilJs.JsTranslation
                     Expression = ifier
                 };
             }
+        }
+
+        private IEnumerable<JSStatement> TranslateToWasm(CilAssembly asm)
+        {
+            var mod = wasmTranslator.Translate(asm);
+            if (mod.Functions.Count == 0)
+                yield return new JSEmptyExpression().ToStatement();
+            
+            var wat = new StringBuilder();
+            var emitter = new Emitter(new Formatting(), new StringWriter(wat));
+            mod.Emit(emitter);
+            var outputStream = new MemoryStream();
+            var wasmBinary = new WasmBinaryEmitter(outputStream);
+            wasmBinary.EmitModule(mod);
+            outputStream.Seek(0, SeekOrigin.Begin);
+            var base64 = Convert.ToBase64String(outputStream.ToArray());
+            var wasmText = wat.ToString();
+            yield return JSFactory
+                .Assignment(
+                    JSFactory.Identifier("asm", "wat"),
+                    new JSTemplateStringLiteral(wasmText))
+                .ToStatement();
+            yield return JSFactory
+                .Assignment(
+                    JSFactory.Identifier("asm", "wasm"),
+                    new JSTemplateStringLiteral(base64)).ToStatement();
         }
 
         private IEnumerable<JSExpression> GetBody(List<CilAssembly> world, CilAssembly asm)
@@ -191,6 +224,25 @@ namespace CilJs.JsTranslation
                                 },
                                 accessor);
                     }
+
+                    // if (WasmTranslator.ShouldTranslate(method.ReflectionMethod as MethodInfo))
+                    // {
+                    //     var sb = new StringBuilder();
+                    //     var emitter = new Emitter(new Formatting(), new StringWriter(sb));
+                    //     wasmTranslator.Translate(asm, method).Emit(emitter);
+                    //     var waText = sb.ToString();
+                    //     yield return JSFactory
+                    //         .Assignment(
+                    //             new JSPropertyAccessExpression
+                    //             {
+                    //                 Host = new JSIdentifier { Name = "asm" },
+                    //                 Property = GetMethodIdentifier(method.ReflectionMethod) + "_wasm"
+                    //             },
+                    //             new JSRaw
+                    //             {
+                    //                 Value = "`\n" + waText + "`"
+                    //             });
+                    // }
                 }
             }
 

@@ -84,7 +84,7 @@ type CilJsAsyncResult = {
     result: CilJsValue;
 };
 
-type CilJsAssembly = {
+export type CilJsAssembly = {
     entryPoint?: Function;
 } & {
     [s: string]: any;
@@ -720,4 +720,38 @@ export let consoleWriteLine = function consoleWriteLine(managedStr: CilJsString)
 
 export function setConsoleWriter(f: (s: CilJsString) => void) {
     consoleWriteLine = f;
+}
+
+export function callWasm(
+    asm: CilJsAssembly,
+    functionName: string,
+    ...args: CilJsValue[]
+) {
+    if (asm.wasmInstance) {
+        return asm.wasmInstance.exports[functionName](...args);
+    }
+
+    var wasmBase64 = asm.wasm;
+    var wasmBinary = base64ToUint8Array(wasmBase64);
+    var wasmModule = new WebAssembly.Module(wasmBinary);
+    var wasmInstance = new WebAssembly.Instance(wasmModule, {});
+    var wasmExports = wasmInstance.exports as any;
+    if (typeof wasmExports[functionName] !== 'function') {
+        throw new Error(`Function ${functionName} not found in WebAssembly module.`);
+    }
+    return wasmExports[functionName](...args);
+}
+
+declare var Buffer: any;
+function base64ToUint8Array(base64: string): Uint8Array {
+    if (typeof (Uint8Array as any).fromBase64 === 'function') {
+        return (Uint8Array as any).fromBase64(base64);
+    }
+
+    if (typeof atob === 'function') {
+        const binary = atob(base64);
+        return Uint8Array.from(binary, char => char.charCodeAt(0));
+    }
+
+    return new Uint8Array(Buffer.from(base64, 'base64'));
 }

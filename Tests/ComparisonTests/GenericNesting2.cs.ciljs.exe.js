@@ -364,5 +364,8 @@ asm["A`1+B+C"] = CILJS.declareType(
     });
 asm.entryPoint = asm.x6000002;
 CILJS.declareAssembly("GenericNesting2.cs.ciljs",asm);
+asm.wat = `(module \$WasmModule
+)`;
+asm.wasm = `AGFzbQEAAAABAQADAQAHAQAKAQA=`;
 export default asm1;
 //# sourceMappingURL=GenericNesting2.cs.ciljs.exe.js.map

@@ -1,10 +1,13 @@
 ﻿using CilJs.Ast;
 using CilJs.JSAst;
 using CilJs.Loading.Model;
+using CilJs.Wasm;
 using Managed.Reflection;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text;
 using Type = Managed.Reflection.Type;
 
 namespace CilJs.JsTranslation

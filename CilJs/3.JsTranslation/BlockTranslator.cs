@@ -123,44 +123,6 @@ namespace CilJs.JsTranslation
             return builder;
         }
 
-        private int GetStartPosition(Block block)
-        {
-            foreach (var node in block.Ast)
-            {
-                var op = node as OpExpression;
-                if (op != null)
-                    return op.PrefixTraversal().Min(o => o.Position);
-
-                var b = node as ProtectedRegion;
-                if (b != null)
-                    return GetStartPosition(b.TryBlock);
-            }
-
-            throw new NotSupportedException();
-        }
-
-        private int GetEndPosition(Block block)
-        {
-            return block.Ast
-                .Select(
-                    node =>
-                    {
-                        var op = node as OpExpression;
-                        if (op != null)
-                            return op.PrefixTraversal().Max(o => o.Position);
-
-                        var b = node as ProtectedRegion;
-                        if (b != null)
-                            return GetEndPosition(b.TryBlock);
-
-                        return -1;
-                    })
-                .Max()
-                ;
-
-            throw new NotSupportedException();
-        }
-
         private IEnumerable<JSStatement> CreateJsTryBlock(ProtectedRegion region, TryBlock tryBlock, int depth)
         {
             yield return new JSTryBlock { Statements = CreateJsBlock(region, tryBlock, depth).Build().ToList() };

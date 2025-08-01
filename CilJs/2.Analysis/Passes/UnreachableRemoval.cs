@@ -1,4 +1,5 @@
 ﻿using CilJs.Ast;
+using CilJs.Wasm;
 using System.Linq;
 
 namespace CilJs.Analysis.Passes
@@ -7,6 +8,9 @@ namespace CilJs.Analysis.Passes
     {
         public void Run(CilMethod method)
         {
+            if (WasmTranslator.ShouldTranslate(method.ReflectionMethod))
+                return;
+            
             method.OpTree = method.OpTree
                 //.Where(o => o.StackBefore != null) // unreachable
                 .Where(

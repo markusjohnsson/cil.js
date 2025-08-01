@@ -1,7 +1,9 @@
 using CilJs.Ast;
 using CilJs.Loading.Model;
+using CilJs.Wasm;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 namespace CilJs.Analysis.Passes
 {
@@ -27,6 +29,10 @@ namespace CilJs.Analysis.Passes
 
         public void Run(CilMethod method)
         {
+            if (WasmTranslator.ShouldTranslate(method.ReflectionMethod))
+            {
+                return;
+            }
             ProcessBlock(method, method.Block);
         }
 

@@ -1,5 +1,6 @@
 using System.Text;
 using CilJs;
+using CilJs.Wasm;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Emit;
@@ -52,9 +53,9 @@ server
         "/transpiletest",
         () =>
         {
-            var programText = @"public class Program { public static void Main() { System.Console.WriteLine(""Hello World""); } }";
+            var programText = @"public class Program { public static int WASM_Add(int a, int b) { return a + b; } public static void Main() { System.Console.WriteLine(""Hello World""); } }";
 
-            var (resultText, errors) = Transpile(programText, new TranspileSettings(false, true));
+            var (resultText, errors) = Transpile(programText, new TranspileSettings(true, true));
 
             return Results.Ok(new
             {
@@ -67,6 +68,7 @@ server
         })
     .WithName("PostTranspileTest")
     .WithOpenApi();
+
 
 server.Run();
 
